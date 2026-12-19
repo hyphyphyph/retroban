@@ -77,10 +77,10 @@ export abstract anchor Theme:
         - faint is the colour of disabled labels and of the hints of empty text
             fields.
         - Light text is white. It stands on the title bar of the active window
-            where the titleBar of the theme says light text, and on the ink
-            colour of the overdue bar and its Overdue tag in the light
-            appearance. In the dark appearance the text on the ink colour is the
-            panel colour, where ink is a light colour.
+            where the titleBar of the theme says light text. The text on the ink
+            colour of the overdue bar and its Overdue tag is white where ink is
+            a dark colour and the panel colour where ink is a light one, in
+            either appearance.
     frame:
         - The window has no native decorations: the desktop adds no title bar,
             tab or border to it, also on a desktop that adds them when an
@@ -109,10 +109,12 @@ export abstract anchor Theme:
             the frame is as wide as measurements.edge and lit along its top and
             left and shadowed along its bottom and right. Where the windows of
             the desktop have borders in the colour of their title bar, so has
-            this frame: in Windows 3.1, Windows Longhorn, IRIX, CDE and
-            Rhapsody. It has the same title bar as the window, with its own
-            title and without any buttons, and it is the active window while it
-            is open.
+            this frame: in Windows 3.1, Windows Longhorn, IRIX, CDE, Rhapsody,
+            Windows XP, KDE 2 and GNOME Bluecurve. In OS/2 Presentation Manager
+            the frame of the active window and of the dialog is a flat yellow
+            line. It has the same title bar as the window, with its own title
+            and without any buttons, and it is the active window while it is
+            open.
         - The toolbar is a bar of the panel colour across the top of the
             content, closed along its bottom by a groove of the thickness of
             measurements.groove that separates it from the content below, or by
@@ -151,10 +153,11 @@ export abstract anchor Theme:
         - A disabled control keeps its shape, with its label in the faint
             colour. It shows no hover outline.
     typographyRules:
-        - All text is set in the one clean screen sans-serif font that the theme
-            names. The body size is the ordinary text of the window, its
-            buttons, lists and text fields; the meta size is the small text of
-            card descriptions, due dates, counts and notices.
+        - All text is set in the one clean screen font that the theme names,
+            sans-serif unless the theme names a fixed-width font. The body size
+            is the ordinary text of the window, its buttons, lists and text
+            fields; the meta size is the small text of card descriptions, due
+            dates, counts and notices.
         - Bold is used on the column header names, for the card title and for
-            the due date of an overdue card, and for the text of controls where
-            the theme says so.
+            the due date of an overdue card. Where the theme says so, other text
+            is bold as well.

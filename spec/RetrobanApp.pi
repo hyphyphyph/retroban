@@ -9,19 +9,28 @@ from ./board/Priority import Priority
 from ./board/Project import Project
 from ./board/RecentProjects import RecentProjects
 from ./board/UndoHistory import UndoHistory
+from ./interface/AmigaWorkbench1Theme import AmigaWorkbench1Theme
+from ./interface/BeOsTheme import BeOsTheme
 from ./interface/BoardView import BoardView
 from ./interface/CardEditor import CardEditor
 from ./interface/CdeTheme import CdeTheme
+from ./interface/GnomeBluecurveTheme import GnomeBluecurveTheme
 from ./interface/IrixTheme import IrixTheme
+from ./interface/Kde2Theme import Kde2Theme
+from ./interface/MacPlatinumTheme import MacPlatinumTheme
+from ./interface/MacSystem1Theme import MacSystem1Theme
 from ./interface/NextStepTheme import NextStepTheme
+from ./interface/Os2PresentationManagerTheme import Os2PresentationManagerTheme
 from ./interface/Os2WarpTheme import Os2WarpTheme
 from ./interface/QnxPhotonTheme import QnxPhotonTheme
 from ./interface/RhapsodyTheme import RhapsodyTheme
 from ./interface/Shortcuts import Shortcuts
 from ./interface/System7Theme import System7Theme
 from ./interface/ThemeMode import ThemeMode
+from ./interface/Windows2000Theme import Windows2000Theme
 from ./interface/Windows3Theme import Windows3Theme
 from ./interface/WindowsLonghornTheme import WindowsLonghornTheme
+from ./interface/WindowsXpTheme import WindowsXpTheme
 
 export anchor RetrobanApp:
     description:
@@ -47,8 +56,8 @@ export anchor RetrobanApp:
         gui: eframe with egui, in one native window
         storage: JSON files on the local computer, one file per project
     window:
-        - The application opens one native window titled Retroban at
-            900x600, with the title bar of the active theme and appearance of
+        - The application opens one native window titled Retroban at 900x600,
+            with the title bar of the active theme and appearance of
             @{ThemeMode}. The window can be resized, and every control remains
             reachable and usable at 900x600.
         - The window is minimised, maximised, restored and closed with the
@@ -80,6 +89,10 @@ export anchor RetrobanApp:
             appearance, in @{BoardView}, @{CardEditor}, @{Shortcuts},
             @{ThemeMode}, @{QnxPhotonTheme}, @{IrixTheme}, @{CdeTheme},
             @{NextStepTheme}, @{Os2WarpTheme}, @{Windows3Theme},
-            @{WindowsLonghornTheme}, @{RhapsodyTheme} and @{System7Theme}.
+            @{WindowsLonghornTheme}, @{RhapsodyTheme}, @{System7Theme},
+            @{BeOsTheme}, @{MacSystem1Theme}, @{Windows2000Theme},
+            @{MacPlatinumTheme}, @{AmigaWorkbench1Theme}, @{Kde2Theme},
+            @{GnomeBluecurveTheme}, @{WindowsXpTheme} and
+            @{Os2PresentationManagerTheme}.
         installation:
             The installer, the desktop entry and the icon, in @{Installation}.

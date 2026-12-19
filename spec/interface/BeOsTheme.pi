@@ -1,0 +1,100 @@
+from ./Theme import Theme
+
+export anchor BeOsTheme extends Theme:
+    description:
+        BeOS R5: pale grey panels, a yellow title tab only as wide as its title,
+        small round corners and white lists.
+    name: BeOS
+    look:
+        - Panels are pale grey with square corners and thin dark outlines.
+            Raised parts have the lightEdge colour along their top and left and
+            the darkEdge colour along their bottom and right.
+        - Text fields and lists are white inside the dark outline.
+        - The yellow of the tab appears nowhere else on the board.
+    titleBar:
+        - The bar across the top has the panel colour. At its left the title
+            stands in ink in a tab of the yellow, #FFCB00, only as wide as the
+            title and its two boxes, with the close box at the tab's left and
+            the zoom box at its right. When the window is not active the tab is
+            the panel colour with its title and boxes in ink.
+        - There is no minimise button. The close box holds a cross and the zoom
+            box a rectangle, or overlapping rectangles while the window is
+            maximised, drawn in ink on the tab.
+    buttons:
+        - Push buttons have a light face inside a thin dark outline, with
+            corners of two pixels and a soft bevel of the light and dark edges.
+            A pressed button darkens its face and moves its label by one pixel.
+        - The default button has a second outline around it.
+        - An option menu is a pale field with the value at the left and a small
+            dark triangle pointing down at the right, inside the same outline
+            and corners.
+        - Radio buttons are flat circles with a thin outline and a dark dot.
+    fields:
+        - Text fields and lists are white inside the outline, with a soft rim
+            along their top and left. A field or list with the focus has an
+            outline in the active colour.
+        - A selected row is the active colour with white text. A column header
+            is a raised pale bar with its name in bold.
+    scrollBars:
+        - The bar stands inside the outline of its list, with dark lines between
+            its parts. Each end has a pair of pale arrow buttons, one for a
+            small step and one for a page. The thumb is a pale bar with a thin
+            outline.
+        - When there is nothing to scroll the thumb is gone and the arrow pairs
+            are faint.
+    dark:
+        - Panels are charcoal, raised parts keep a light line along their top
+            and left and a dark one along their bottom and right inside the
+            outline, and fields and lists are dark inside it.
+        - The tab of the active window is a dimmed yellow, #B8961E, with its
+            title and boxes in the outline colour; the inactive tab has the
+            panel colour with the title in ink.
+        - Push buttons are dark with the soft bevel of the light and dark edges,
+            and the default button keeps its second outline. The arrows and the
+            thumb of a scroll bar are dark with a light outline.
+    palette:
+        panel: #D8D8D8
+        lightEdge: #E8E8E8
+        darkEdge: #989898
+        outline: #202020
+        field: #FFFFFF
+        active: #336698
+        ink: #000000
+        label: #000000
+        button: #D8D8D8
+        list: #FFFFFF
+        trough: #C2C2C2
+        selection: #336698
+        selectedInk: #FFFFFF
+        faint: #7A7A7A
+    darkPalette:
+        panel: #2E2E2E
+        lightEdge: #5A5A5A
+        darkEdge: #151515
+        outline: #101010
+        field: #1E1E1E
+        active: #6E9BD0
+        ink: #E6E6E6
+        label: #E6E6E6
+        button: #343434
+        list: #1E1E1E
+        trough: #222222
+        selection: #3C6EA8
+        selectedInk: #FFFFFF
+        faint: #8C8C8C
+    typography:
+        font:
+            Swiss 721, with Helvetica, Nimbus Sans, Helvetica Neue, Arial and
+            the system sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

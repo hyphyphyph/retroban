@@ -163,6 +163,27 @@ impl App {
         found.find(|color| *color != Color32::TRANSPARENT).unwrap()
     }
 
+    /// The colour that fills the place where the text that reads `text` is painted.
+    fn behind(&self, text: &str) -> Color32 {
+        let shapes = &self.harness.output().shapes;
+        let found = shapes.iter().enumerate().find_map(|(index, shape)| {
+            let Shape::Text(shape) = &shape.shape else {
+                return None;
+            };
+            let middle = shape.pos + shape.galley.size() / 2.0;
+            (shape.galley.text() == text).then_some((index, middle))
+        });
+        let (index, middle) = found.unwrap();
+        let mut below = shapes[..index].iter().rev();
+        let ground = below.find_map(|shape| match &shape.shape {
+            Shape::Rect(part) if part.fill != Color32::TRANSPARENT => {
+                part.rect.contains(middle).then_some(part.fill)
+            }
+            _ => None,
+        });
+        ground.unwrap()
+    }
+
     /// Writes a project of the user's with one card in Doing.
     fn board(&self, name: &str, title: &str) -> PathBuf {
         let folder = self.directory.path().join("boards");
@@ -667,6 +688,45 @@ fn every_scroll_bar_has_the_layout_of_its_desktop() {
 }
 
 #[test]
+fn the_second_arrows_of_beos_scroll_by_a_page() {
+    let cards: Vec<_> = (0..60).map(|i| (format!("Card {i:02}"), ToDo)).collect();
+    let cards: Vec<_> = cards.iter().map(|(t, c)| (t.as_str(), *c)).collect();
+    let mut app = App::with(&cards);
+    for theme in ThemeMode::ALL {
+        app.choose(theme);
+        assert_eq!(
+            app.has("Scroll To Do page down"),
+            theme == ThemeMode::BeOs,
+            "{theme:?}"
+        );
+    }
+    app.choose(ThemeMode::BeOs);
+    let before = app.card("Card 00").top();
+    app.click("Scroll To Do page down");
+    assert!(app.card("Card 00").top() < before - 300.0);
+    app.click("Scroll To Do page up");
+    assert_eq!(app.card("Card 00").top(), before);
+}
+
+#[test]
+fn the_list_of_themes_fits_the_smallest_window() {
+    let least = retroban::interface::native_options()
+        .viewport
+        .min_inner_size;
+    for theme in ThemeMode::ALL {
+        let mut app = App::with(&[]);
+        app.choose(theme);
+        app.harness.set_size(least.unwrap());
+        app.click("Theme");
+        let window = app.harness.ctx.content_rect();
+        for row in ThemeMode::ALL {
+            let row = app.rect(&format!("{} theme", row.name()));
+            assert!(window.contains_rect(row), "{row:?} in {theme:?}");
+        }
+    }
+}
+
+#[test]
 fn controls_have_roles_for_assistive_technology() {
     let mut app = App::with(&[("A", ToDo)]);
     app.click("A, Medium priority");
@@ -861,6 +921,21 @@ fn a_chosen_theme_applies_at_once_and_is_kept_for_the_next_run() {
         ),
         (ThemeMode::Rhapsody, Color32::from_rgb(0xAA, 0xAA, 0xAA)),
         (ThemeMode::System7, Color32::from_rgb(0xEE, 0xEE, 0xEE)),
+        (ThemeMode::BeOs, Color32::from_rgb(0xD8, 0xD8, 0xD8)),
+        (ThemeMode::MacSystem1, Color32::from_rgb(0xFF, 0xFF, 0xFF)),
+        (ThemeMode::Windows2000, Color32::from_rgb(0x0A, 0x24, 0x6A)),
+        (ThemeMode::MacPlatinum, Color32::from_rgb(0xDD, 0xDD, 0xDD)),
+        (
+            ThemeMode::AmigaWorkbench1,
+            Color32::from_rgb(0x00, 0x50, 0xA0),
+        ),
+        (ThemeMode::Kde2, Color32::from_rgb(0x46, 0x70, 0xE9)),
+        (
+            ThemeMode::GnomeBluecurve,
+            Color32::from_rgb(0x42, 0x65, 0xAD),
+        ),
+        (ThemeMode::WindowsXp, Color32::from_rgb(0x1A, 0x50, 0xB8)),
+        (ThemeMode::Os2Pm, Color32::from_rgb(0x00, 0x6B, 0x8B)),
         (ThemeMode::Cde, Color32::from_rgb(0x2E, 0x7C, 0x84)),
     ] {
         app.choose(theme);
@@ -902,6 +977,15 @@ fn an_appearance_applies_at_once_and_is_kept_with_the_theme() {
         (ThemeMode::WindowsLonghorn, 0x3D6DB5),
         (ThemeMode::Rhapsody, 0x4A4A54),
         (ThemeMode::System7, 0x3A3A3A),
+        (ThemeMode::BeOs, 0x2E2E2E),
+        (ThemeMode::MacSystem1, 0x1C1C1C),
+        (ThemeMode::Windows2000, 0x173A7A),
+        (ThemeMode::MacPlatinum, 0x4A4A54),
+        (ThemeMode::AmigaWorkbench1, 0x001A38),
+        (ThemeMode::Kde2, 0x3458B8),
+        (ThemeMode::GnomeBluecurve, 0x2E4A80),
+        (ThemeMode::WindowsXp, 0x173F8F),
+        (ThemeMode::Os2Pm, 0x00566E),
     ] {
         app.choose(theme);
         app.appear(Appearance::Light);
@@ -939,9 +1023,12 @@ fn text_can_be_read_in_both_appearances() {
             let mut app = App::with(&[("A", ToDo)]);
             app.choose(theme);
             app.appear(appearance);
-            let bar = app.title_bar();
-            // OS/2 has its title in a strip of its own.
-            for (text, ground) in [("Retroban", bar), ("A", app.ground("A, Medium priority"))] {
+            let grounds = [
+                // Some have the title in a strip or on a tab of its own.
+                ("Retroban", app.behind("Retroban")),
+                ("A", app.ground("A, Medium priority")),
+            ];
+            for (text, ground) in grounds {
                 let ratio = contrast(app.ink(text), ground);
                 assert!(ratio > 3.5, "{text} in {theme:?} {appearance:?}: {ratio}");
             }
@@ -1161,16 +1248,21 @@ fn a_long_project_name_leaves_room_for_the_toolbar() {
 /// The buttons at the left and at the right of the title.
 fn title_buttons(theme: ThemeMode) -> (&'static [&'static str], &'static [&'static str]) {
     match theme {
-        ThemeMode::QnxPhoton | ThemeMode::WindowsLonghorn => {
-            (&["Window menu"], &["Minimise", "Maximise", "Close"])
-        }
-        ThemeMode::Irix | ThemeMode::Cde | ThemeMode::Windows3 => {
+        ThemeMode::QnxPhoton
+        | ThemeMode::WindowsLonghorn
+        | ThemeMode::Windows2000
+        | ThemeMode::Kde2
+        | ThemeMode::GnomeBluecurve
+        | ThemeMode::WindowsXp => (&["Window menu"], &["Minimise", "Maximise", "Close"]),
+        ThemeMode::Irix | ThemeMode::Cde | ThemeMode::Windows3 | ThemeMode::Os2Pm => {
             (&["Window menu"], &["Minimise", "Maximise"])
         }
         ThemeMode::NextStep => (&["Minimise"], &["Close"]),
         ThemeMode::Os2Warp => (&["Window menu"], &["Close", "Minimise", "Maximise"]),
-        ThemeMode::Rhapsody => (&["Close"], &["Maximise", "Minimise"]),
-        ThemeMode::System7 => (&["Close"], &["Maximise"]),
+        ThemeMode::Rhapsody | ThemeMode::MacPlatinum => (&["Close"], &["Maximise", "Minimise"]),
+        ThemeMode::System7 | ThemeMode::BeOs => (&["Close"], &["Maximise"]),
+        ThemeMode::MacSystem1 => (&["Close"], &[]),
+        ThemeMode::AmigaWorkbench1 => (&["Close"], &["Minimise", "Maximise"]),
     }
 }
 
@@ -1197,6 +1289,9 @@ fn every_title_bar_has_the_buttons_of_its_desktop() {
         for (index, rect) in rects.iter().enumerate() {
             let side = if index < left.len() {
                 rect.right() < 60.0
+            } else if theme == ThemeMode::BeOs {
+                // At the right end of the tab, which is as wide as the title needs.
+                rect.left() > rects[0].right() + 40.0 && rect.right() < 200.0
             } else {
                 rect.left() > width - 90.0
             };
@@ -1214,6 +1309,32 @@ fn every_title_bar_has_the_buttons_of_its_desktop() {
             gaps.iter().all(|gap| same(*gap, gaps[0])),
             "{gaps:?} in {theme:?} at {scale}"
         );
+    }
+}
+
+#[test]
+fn only_presentation_manager_frames_its_window() {
+    let frame = |app: &App| {
+        let shapes = &app.harness.output().shapes;
+        let window = app.harness.ctx.content_rect();
+        shapes.iter().find_map(|shape| match &shape.shape {
+            Shape::Rect(shape) if shape.rect == window && !shape.stroke.is_empty() => {
+                Some(shape.stroke.color)
+            }
+            _ => None,
+        })
+    };
+    for theme in ThemeMode::ALL {
+        let mut app = App::with(&[]);
+        app.choose(theme);
+        if theme != ThemeMode::Os2Pm {
+            assert_eq!(frame(&app), None, "{theme:?}");
+            continue;
+        }
+        assert_eq!(frame(&app), Some(Color32::from_rgb(0xFF, 0xFF, 0x00)));
+        app.harness.input_mut().focused = false;
+        app.settle();
+        assert_eq!(frame(&app), Some(Color32::from_rgb(0x80, 0x80, 0x80)));
     }
 }
 

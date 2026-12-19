@@ -1,0 +1,105 @@
+from ./Theme import Theme
+
+export anchor MacPlatinumTheme extends Theme:
+    description:
+        Mac OS 8 and 9 in the Platinum theme: light grey panels with fine
+        ridges, soft bevels, a black outline and a lavender accent.
+    name: Platinum
+    look:
+        - Panels are light grey with square corners. Raised parts have a soft
+            bevel inside a black outline: a white line and a pale grey along
+            their top and left, the darkEdge colour and a darker grey along
+            their bottom and right.
+        - Text fields and lists are white and sit sunken inside the panel.
+        - The list of an option menu and every notice cast a one-pixel shadow in
+            a dark grey along their bottom and right.
+    titleBar:
+        - The bar of the panel colour has its title centred in bold ink between
+            fine horizontal ridges, a light line above a darker one, and is
+            closed by a black line at its bottom. When the window is not active
+            the ridges are gone, the title is grey and the boxes are faint.
+        - At its left is an empty box for close. At its right are nested squares
+            for maximise and, at the end, a box with two lines for minimise. The
+            boxes are small grey squares with a black outline and a soft bevel,
+            set into the bar.
+    buttons:
+        - Push buttons have rounded corners and a light grey face with a soft
+            bevel inside a black outline. A pressed button turns a darker grey
+            and moves its label by one pixel.
+        - The default button has a dark grey rounded ring around it.
+        - An option menu is such a button with a raised end at the right holding
+            two small dark triangles, one pointing up and one down.
+        - Radio buttons are small grey circles inside a black outline, with a
+            black dot while on.
+    fields:
+        - Text fields and lists are white inside a black outline. A field with
+            the focus has a broad ring in the active colour around it, and a
+            list with the focus a ring inside its outline.
+        - A selected row is pale lavender, #CCCCFF, with black text. A column
+            header is a light grey bar, #EEEEEE, inside the black outline with
+            its name in bold.
+    scrollBars:
+        - The bar stands inside the outline of its list, with black lines
+            between its parts. Its arrows are pale buttons at the two ends with
+            a black triangle, and its thumb is the accent colour, #6666CC, with
+            three short light grip lines at its middle.
+        - When there is nothing to scroll the thumb is gone and the trough is
+            plain grey.
+    dark:
+        - Panels are charcoal with the same soft bevel inside a light outline.
+            Text fields and lists are dark inside the outline, and the shadow of
+            a menu or notice is near-black.
+        - The title bar has the trough colour with its title in ink between
+            ridges; when it is not active it has the panel colour with the title
+            and boxes faint. The boxes are dark grey squares edged by a light
+            outline, and a column header is a dark grey bar with light text.
+        - A field with the focus has a broad ring in a light lavender, #9999CC,
+            and a selected row is a muted lavender, #56568A, with light text.
+            The thumb of a scroll bar is a muted accent, #7777AA, with three
+            light grip lines.
+    palette:
+        panel: #DDDDDD
+        lightEdge: #FFFFFF
+        darkEdge: #777777
+        outline: #000000
+        field: #FFFFFF
+        active: #6666CC
+        ink: #000000
+        label: #000000
+        button: #DDDDDD
+        list: #FFFFFF
+        trough: #B8B8B8
+        selection: #CCCCFF
+        selectedInk: #000000
+        faint: #808080
+    darkPalette:
+        panel: #34343A
+        lightEdge: #7A7A86
+        darkEdge: #1A1A1E
+        outline: #B4B4C0
+        field: #202028
+        active: #9494E0
+        ink: #E4E4EA
+        label: #E4E4EA
+        button: #40404A
+        list: #202028
+        trough: #4A4A54
+        selection: #56568A
+        selectedInk: #F0F0F8
+        faint: #8E8E98
+    typography:
+        font:
+            Charcoal, with Geneva, Helvetica, Nimbus Sans, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 2
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 16

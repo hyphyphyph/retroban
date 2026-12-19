@@ -126,7 +126,7 @@ impl CardEditor {
                 ui,
                 beside(title_row),
                 &problem.to_string(),
-                look.meta(),
+                look.small(),
                 look.ink,
             );
         }
@@ -172,7 +172,7 @@ impl CardEditor {
                 ui,
                 beside(clear),
                 &problem.to_string(),
-                look.meta(),
+                look.small(),
                 look.ink,
             );
         }

@@ -1,0 +1,106 @@
+from ./Theme import Theme
+
+export anchor Windows2000Theme extends Theme:
+    description:
+        Windows 2000 and Me: the Windows 95 design in warm grey, with softer
+        double bevels, a graded navy title bar, flat toolbar buttons and Tahoma
+        type.
+    name: Windows 2000
+    look:
+        - Panels are warm grey with square corners. Every raised part carries a
+            two-pixel bevel: a white line and a pale grey inside it along its
+            top and left, and the darkEdge colour with a deeper grey, #404040,
+            along its bottom and right, without an outline.
+        - Text fields and lists are flat white boxes, sunken by two lines of the
+            darkEdge and deeper grey along their top and left. Cards and notices
+            are raised parts with the same bevel.
+        - The push buttons of the toolbar have no edge or outline until the
+            pointer is on them or they are pressed, when they take the raised
+            bevel instead of the hover outline.
+    titleBar:
+        - The bar of the active window grades from a deep navy, #0A246A, at its
+            left to a lighter blue, #3A6EA5, at its right, with its title at the
+            left in bold light text. When the window is not active it grades
+            from the darkEdge colour to a light grey, with its title in light
+            text.
+        - At its left is the small application icon, which is the menu box. At
+            its right are three raised grey buttons with black signs: minimise
+            with a low bar, maximise with a box, or two overlapping boxes while
+            the window is maximised, and close with a cross.
+    buttons:
+        - Push buttons carry the two-pixel bevel. A pressed button turns the
+            bevel over and moves its label by one pixel. The default button has
+            a second outline one pixel outside it.
+        - Keyboard focus is a dotted box around the label.
+        - An option menu is a white field showing the value, with a raised grey
+            arrow button joined to its right whose black triangle points down.
+        - Radio buttons are flat circles with a dark outline and a dark dot.
+    fields:
+        - Text fields and lists are white and sunken. A selected row is a deep
+            navy, #0A246A, with white text. A column header is a raised bar in
+            the panel colour with its name at the left.
+    scrollBars:
+        - The bar stands inside the outline of its list, in a checkered trough
+            of white and a pale grey. Its arrows are raised grey buttons with a
+            black triangle at the two ends, and its thumb is a raised grey bar,
+            the length of what is shown. The thumb is gone when there is nothing
+            to scroll.
+    dark:
+        - Panels are charcoal with a warm tinge, and raised parts carry a two-
+            pixel bevel of a light and a dark grey, without an outline. Text
+            fields and lists are dark and sunken, and a selected row is a deep
+            navy, #24468A, with light text.
+        - The title bar of the active window grades from the active colour,
+            #173A7A, to a duller blue, #2E5484, with its title in light text;
+            when the window is not active it grades between two dark greys with
+            its title in light grey. Its buttons are dark grey raised buttons
+            with light signs.
+        - Push buttons are dark grey with the two-pixel bevel, the toolbar
+            buttons stay flat until the pointer is on them, and the trough of a
+            scroll bar is a checkered pattern of dark greys.
+    palette:
+        panel: #D4D0C8
+        lightEdge: #FFFFFF
+        darkEdge: #808080
+        outline: #404040
+        field: #FFFFFF
+        active: #0A246A
+        ink: #000000
+        label: #000000
+        button: #D4D0C8
+        list: #FFFFFF
+        trough: #D4D0C8
+        selection: #0A246A
+        selectedInk: #FFFFFF
+        faint: #808080
+    darkPalette:
+        panel: #2E2D2B
+        lightEdge: #5E5D5A
+        darkEdge: #171716
+        outline: #111111
+        field: #1D1D1C
+        active: #4A7BC0
+        ink: #E6E4E0
+        label: #E6E4E0
+        button: #353431
+        list: #1D1D1C
+        trough: #262624
+        selection: #24468A
+        selectedInk: #FFFFFF
+        faint: #8C8A86
+    typography:
+        font:
+            Tahoma, with Helvetica, Nimbus Sans, Arial and the system sans-serif
+            as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 2
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

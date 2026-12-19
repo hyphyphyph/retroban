@@ -1,0 +1,104 @@
+from ./Theme import Theme
+
+export anchor AmigaWorkbench1Theme extends Theme:
+    description:
+        Amiga Workbench 1.3: four flat colours, blue windows and buttons, white
+        line frames, near-black outlines and orange selection.
+    name: Workbench 1.3
+    look:
+        - Every surface is flat from four colours: the blue of the desktop,
+            #0050A0, on the panels, cards, lists and buttons; the white,
+            #F0F0F0, of frames and text; the near-black, #000020, of outlines
+            and fields; and the orange, #F08000, of selection. Nothing is
+            raised, bevelled or shadowed: a frame is a white line inside a
+            near-black outline.
+        - A dialog has the near-black ground of a requester, #000020, with the
+            same blue panels and white frames as the window. Plain white lines
+            divide the window.
+        - Text is in one fixed-width font, in mixed case; bold is that font in a
+            heavier weight.
+    titleBar:
+        - The bar has the blue of the panel, closed by a white line inside a
+            near-black outline. At its left is a square close gadget, then the
+            title in white; at its right are two depth gadgets, a small square
+            for minimise and overlapping squares for maximise, which shows a
+            small square while the window is maximised. White horizontal lines
+            fill the rest of the bar.
+        - When the window is not active its lines and title are faint.
+    buttons:
+        - Push buttons are the blue of the panel inside a white outline, with
+            their label in white and no bevel. A pressed button turns orange
+            with dark text.
+        - The default button has a second white outline around it.
+        - An option menu is such a button divided by a white line before a small
+            white triangle pointing down at its right. Its list has the
+            near-black ground with white lines, and the chosen row is orange.
+        - Radio buttons are blue rings with a white outline and an orange dot
+            while on.
+    fields:
+        - Text fields are near-black inside a white line, with light text. A
+            field with the focus has an orange line inside its outline. Lists
+            have the blue of the panel, and a selected row is orange with dark
+            text.
+        - A column header is the blue of the panel closed by a white line, with
+            its name in white at its left.
+    scrollBars:
+        - The bar stands inside the blue of its list inside a white line. Its
+            arrows are blue boxes with a white outlined arrow at the far ends of
+            the bar, and its thumb is a blue box with a white outline and three
+            white lines across its middle.
+        - When there is nothing to scroll the thumb is gone and the trough is
+            the near-black of the fields.
+    dark:
+        - Panels, cards, lists and buttons are a deep blue-black, fields and the
+            trough are near-black, and frames and text are a soft white. Nothing
+            gains a bevel or a shadow.
+        - Orange stays for selection, the focus outline and a pressed button. A
+            pressed button is orange with dark text, and a selected row is
+            orange with dark text.
+    palette:
+        panel: #0050A0
+        lightEdge: #F0F0F0
+        darkEdge: #000020
+        outline: #000020
+        field: #000020
+        active: #F08000
+        ink: #F0F0F0
+        label: #F0F0F0
+        button: #0050A0
+        list: #0050A0
+        trough: #000020
+        selection: #F08000
+        selectedInk: #000020
+        faint: #A6C0E0
+    darkPalette:
+        panel: #001A38
+        lightEdge: #D8E0F0
+        darkEdge: #000000
+        outline: #000000
+        field: #000010
+        active: #F08000
+        ink: #D8E0F0
+        label: #D8E0F0
+        button: #001A38
+        list: #001A38
+        trough: #000010
+        selection: #F08000
+        selectedInk: #101010
+        faint: #5A7A9E
+    typography:
+        font:
+            Topaz, with DejaVu Sans Mono, Liberation Mono and the system
+            monospace as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

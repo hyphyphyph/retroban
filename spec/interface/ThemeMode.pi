@@ -1,13 +1,22 @@
 from ../AppFiles import AppFiles
+from ./AmigaWorkbench1Theme import AmigaWorkbench1Theme
+from ./BeOsTheme import BeOsTheme
 from ./CdeTheme import CdeTheme
+from ./GnomeBluecurveTheme import GnomeBluecurveTheme
 from ./IrixTheme import IrixTheme
+from ./Kde2Theme import Kde2Theme
+from ./MacPlatinumTheme import MacPlatinumTheme
+from ./MacSystem1Theme import MacSystem1Theme
 from ./NextStepTheme import NextStepTheme
+from ./Os2PresentationManagerTheme import Os2PresentationManagerTheme
 from ./Os2WarpTheme import Os2WarpTheme
 from ./QnxPhotonTheme import QnxPhotonTheme
 from ./RhapsodyTheme import RhapsodyTheme
 from ./System7Theme import System7Theme
+from ./Windows2000Theme import Windows2000Theme
 from ./Windows3Theme import Windows3Theme
 from ./WindowsLonghornTheme import WindowsLonghornTheme
+from ./WindowsXpTheme import WindowsXpTheme
 
 export anchor ThemeMode:
     description:
@@ -16,10 +25,14 @@ export anchor ThemeMode:
         appearance, which theme and appearance are active, and how the choice is
         kept for the next run.
     choices:
-        - The application offers nine themes: @{QnxPhotonTheme}, @{IrixTheme},
-            @{CdeTheme}, @{NextStepTheme}, @{Os2WarpTheme}, @{Windows3Theme},
-            @{WindowsLonghornTheme}, @{RhapsodyTheme} and @{System7Theme}. Each
-            is shown by the name its theme gives.
+        - The application offers eighteen themes: @{QnxPhotonTheme},
+            @{IrixTheme}, @{CdeTheme}, @{NextStepTheme}, @{Os2WarpTheme},
+            @{Windows3Theme}, @{WindowsLonghornTheme}, @{RhapsodyTheme},
+            @{System7Theme}, @{BeOsTheme}, @{MacSystem1Theme},
+            @{Windows2000Theme}, @{MacPlatinumTheme}, @{AmigaWorkbench1Theme},
+            @{Kde2Theme}, @{GnomeBluecurveTheme}, @{WindowsXpTheme} and
+            @{Os2PresentationManagerTheme}. Each is shown by the name its theme
+            gives.
         - Every theme has two appearances, Light and Dark, and each gives the
             colours of the palette and darkPalette of that theme.
         - A start with no stored choice uses @{QnxPhotonTheme} in the light
@@ -38,20 +51,22 @@ export anchor ThemeMode:
     stored:
         - The stored choice of @{AppFiles} is one JSON object with the fields
             theme and appearance, whose values are qnxphoton, irix, cde,
-            nextstep, os2warp, windows3, windowslonghorn, rhapsody or system7
-            for theme and light or dark for appearance.
+            nextstep, os2warp, windows3, windowslonghorn, rhapsody, system7,
+            beos, macsystem1, windows2000, macplatinum, amigaworkbench1, kde2,
+            gnomebluecurve, windowsxp or os2pm for theme and light or dark for
+            appearance.
         - A file that holds only theme is read with the light appearance. A
             missing file, a file that cannot be read, a theme value other than
-            the nine and an appearance value other than light or dark start the
-            application in the default theme in the light appearance. A damaged
-            theme file is not copied and not reported, because it holds no board
-            data.
+            the eighteen and an appearance value other than light or dark start
+            the application in the default theme in the light appearance. A
+            damaged theme file is not copied and not reported, because it holds
+            no board data.
         - When the file cannot be written, the chosen theme and appearance still
             apply for the rest of the run and no notice is shown.
     tests:
         - Loading a missing theme file gives the default theme and the light
-            appearance, and loading a file with each of the nine theme values
-            gives that theme.
+            appearance, and loading a file with each of the eighteen theme
+            values gives that theme.
         - A file that holds only a theme gives the light appearance.
         - Loading a file with light and with dark gives that appearance.
         - An unknown value or unreadable content gives the default theme and the

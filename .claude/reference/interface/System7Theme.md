@@ -74,7 +74,7 @@ System 7
 - ink is the colour of text, of the arrows and glyphs of the controls, of the title of an inactive title bar and of the overdue bar of an overdue card. label is the colour of the names of fields and columns.
 - selection fills a selected row and a card that is being dragged, and selectedInk is the colour of the text on it.
 - faint is the colour of disabled labels and of the hints of empty text fields.
-- Light text is white. It stands on the title bar of the active window where the titleBar of the theme says light text, and on the ink colour of the overdue bar and its Overdue tag in the light appearance. In the dark appearance the text on the ink colour is the panel colour, where ink is a light colour.
+- Light text is white. It stands on the title bar of the active window where the titleBar of the theme says light text. The text on the ink colour of the overdue bar and its Overdue tag is white where ink is a dark colour and the panel colour where ink is a light one, in either appearance.
 
 ## Frame
 
@@ -84,7 +84,7 @@ System 7
 - The window menu offers Minimise, Maximise or Restore, and Close. It opens below the title bar, also with a click of the secondary button on the title bar in every theme, so that every command can be reached where the title bar has no button for it. Escape or a press elsewhere closes it.
 - A double click on the title bar maximises or restores the window.
 - When the window is not focused, or while a dialog is open over it, its title bar is the inactive one. It has its title in ink on the panel colour, unless the theme says otherwise.
-- A dialog is enclosed by a frame of the outline colour, inside which the frame is as wide as measurements.edge and lit along its top and left and shadowed along its bottom and right. Where the windows of the desktop have borders in the colour of their title bar, so has this frame: in Windows 3.1, Windows Longhorn, IRIX, CDE and Rhapsody. It has the same title bar as the window, with its own title and without any buttons, and it is the active window while it is open.
+- A dialog is enclosed by a frame of the outline colour, inside which the frame is as wide as measurements.edge and lit along its top and left and shadowed along its bottom and right. Where the windows of the desktop have borders in the colour of their title bar, so has this frame: in Windows 3.1, Windows Longhorn, IRIX, CDE, Rhapsody, Windows XP, KDE 2 and GNOME Bluecurve. In OS/2 Presentation Manager the frame of the active window and of the dialog is a flat yellow line. It has the same title bar as the window, with its own title and without any buttons, and it is the active window while it is open.
 - The toolbar is a bar of the panel colour across the top of the content, closed along its bottom by a groove of the thickness of measurements.groove that separates it from the content below, or by a single line in the outline colour in a theme that divides its window by plain lines.
 
 ## Controls
@@ -101,8 +101,8 @@ System 7
 
 ## Typography Rules
 
-- All text is set in the one clean screen sans-serif font that the theme names. The body size is the ordinary text of the window, its buttons, lists and text fields; the meta size is the small text of card descriptions, due dates, counts and notices.
-- Bold is used on the column header names, for the card title and for the due date of an overdue card, and for the text of controls where the theme says so.
+- All text is set in the one clean screen font that the theme names, sans-serif unless the theme names a fixed-width font. The body size is the ordinary text of the window, its buttons, lists and text fields; the meta size is the small text of card descriptions, due dates, counts and notices.
+- Bold is used on the column header names, for the card title and for the due date of an overdue card. Where the theme says so, other text is bold as well.
 
 ## Palette
 

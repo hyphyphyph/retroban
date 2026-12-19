@@ -8,7 +8,9 @@ use serde::{Deserialize, Serialize};
 
 use super::theme::Theme;
 use super::themes::{
-    CDE, IRIX, NEXTSTEP, OS2_WARP, QNX_PHOTON, RHAPSODY, SYSTEM_7, WINDOWS_3, WINDOWS_LONGHORN,
+    AMIGA_WORKBENCH_1, BE_OS, CDE, GNOME_BLUECURVE, IRIX, KDE_2, MAC_PLATINUM, MAC_SYSTEM_1,
+    NEXTSTEP, OS2_PM, OS2_WARP, QNX_PHOTON, RHAPSODY, SYSTEM_7, WINDOWS_3, WINDOWS_2000,
+    WINDOWS_LONGHORN, WINDOWS_XP,
 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -24,10 +26,19 @@ pub enum ThemeMode {
     WindowsLonghorn,
     Rhapsody,
     System7,
+    BeOs,
+    MacSystem1,
+    Windows2000,
+    MacPlatinum,
+    AmigaWorkbench1,
+    Kde2,
+    GnomeBluecurve,
+    WindowsXp,
+    Os2Pm,
 }
 
 impl ThemeMode {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 18] = [
         Self::QnxPhoton,
         Self::Irix,
         Self::Cde,
@@ -37,6 +48,15 @@ impl ThemeMode {
         Self::WindowsLonghorn,
         Self::Rhapsody,
         Self::System7,
+        Self::BeOs,
+        Self::MacSystem1,
+        Self::Windows2000,
+        Self::MacPlatinum,
+        Self::AmigaWorkbench1,
+        Self::Kde2,
+        Self::GnomeBluecurve,
+        Self::WindowsXp,
+        Self::Os2Pm,
     ];
 
     pub fn name(self) -> &'static str {
@@ -54,6 +74,15 @@ impl ThemeMode {
             Self::WindowsLonghorn => &WINDOWS_LONGHORN,
             Self::Rhapsody => &RHAPSODY,
             Self::System7 => &SYSTEM_7,
+            Self::BeOs => &BE_OS,
+            Self::MacSystem1 => &MAC_SYSTEM_1,
+            Self::Windows2000 => &WINDOWS_2000,
+            Self::MacPlatinum => &MAC_PLATINUM,
+            Self::AmigaWorkbench1 => &AMIGA_WORKBENCH_1,
+            Self::Kde2 => &KDE_2,
+            Self::GnomeBluecurve => &GNOME_BLUECURVE,
+            Self::WindowsXp => &WINDOWS_XP,
+            Self::Os2Pm => &OS2_PM,
         };
         match appearance {
             Appearance::Light => &appearances.light,
@@ -160,6 +189,15 @@ mod tests {
             ("windowslonghorn", ThemeMode::WindowsLonghorn),
             ("rhapsody", ThemeMode::Rhapsody),
             ("system7", ThemeMode::System7),
+            ("beos", ThemeMode::BeOs),
+            ("macsystem1", ThemeMode::MacSystem1),
+            ("windows2000", ThemeMode::Windows2000),
+            ("macplatinum", ThemeMode::MacPlatinum),
+            ("amigaworkbench1", ThemeMode::AmigaWorkbench1),
+            ("kde2", ThemeMode::Kde2),
+            ("gnomebluecurve", ThemeMode::GnomeBluecurve),
+            ("windowsxp", ThemeMode::WindowsXp),
+            ("os2pm", ThemeMode::Os2Pm),
         ] {
             // A file that holds only a theme is from before there were appearances.
             for (more, appearance) in [
@@ -206,7 +244,7 @@ mod tests {
         }
         let content = fs::read_to_string(&file.path).unwrap();
         let value: serde_json::Value = serde_json::from_str(&content).unwrap();
-        let expected = serde_json::json!({"theme": "system7", "appearance": "dark"});
+        let expected = serde_json::json!({"theme": "os2pm", "appearance": "dark"});
         assert_eq!(value, expected);
     }
 }

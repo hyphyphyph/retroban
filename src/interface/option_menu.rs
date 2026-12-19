@@ -12,7 +12,7 @@ use super::buttons::{self, ARROW_ROOM, State};
 use super::theme::{self, CONTROL_HEIGHT, Desktop};
 use super::widgets::{
     control, cut, fill, focus_outline, galley, line_width, menu_panel, menu_rim, menu_row,
-    menu_text, outline, snap,
+    menu_text, outline, plain_line, snap,
 };
 
 const PADDING: f32 = 10.0;
@@ -225,12 +225,14 @@ fn list(
                 let line = Rect::from_min_max(pos2(left, top), pos2(right, top + GAP));
                 let line = snap(ui.painter(), line.shrink2(vec2(0.0, GAP / 2.0 - 1.0)));
                 let dark = line.with_max_y(line.top() + edge);
-                fill(ui.painter(), dark, look.dark_edge);
-                fill(
-                    ui.painter(),
-                    dark.translate(vec2(0.0, edge)),
-                    look.light_edge,
-                );
+                let older = matches!(look.desktop, Desktop::Windows3 | Desktop::Macintosh);
+                if let Some(color) = plain_line(look).filter(|_| !older) {
+                    fill(ui.painter(), dark, color);
+                } else {
+                    fill(ui.painter(), dark, look.dark_edge);
+                    let below = dark.translate(vec2(0.0, edge));
+                    fill(ui.painter(), below, look.light_edge);
+                }
                 top += GAP;
             }
             let row = Rect::from_min_max(pos2(left, top), pos2(right, top + CONTROL_HEIGHT));

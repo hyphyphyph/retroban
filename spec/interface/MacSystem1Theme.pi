@@ -1,0 +1,96 @@
+from ./Theme import Theme
+
+export anchor MacSystem1Theme extends Theme:
+    description:
+        The first Macintosh, System 1 to 6: black and white only, a striped
+        title bar, round white buttons and Chicago type.
+    name: System 1
+    look:
+        - Everything is black or white, and greys are dot patterns. Panels,
+            cards and fields are white with square corners and a thin black
+            outline, without any bevel.
+        - The list of an option menu and every notice cast a hard one-pixel
+            shadow in black along their bottom and right. Disabled labels are a
+            stipple of grey, #808080.
+        - A plain black line divides the window.
+    titleBar:
+        - The bar of the active window is white with six fine black horizontal
+            lines, closed by a black line, with the title centred in bold ink in
+            a white gap. When the window is not active the bar is plain white
+            and its title is ink.
+        - At its left is a small empty square for close. There is no maximise
+            button and no minimise button.
+    buttons:
+        - Push buttons are white rounded rectangles with a thin black outline. A
+            pressed button inverts to black with a white label. The default
+            button has a second, thick rounded outline around it.
+        - An option menu is a square white box with a black outline and a black
+            triangle pointing down at its right.
+        - Radio buttons are flat circles with a thin black outline and a black
+            dot.
+    fields:
+        - Text fields and lists are white inside the black outline. A selected
+            row is black with white text. A column header is a plain white bar
+            closed by a black line, with its name in bold at its left.
+    scrollBars:
+        - The bar stands inside the outline of its list, with black lines
+            between its parts. Its arrows are white boxes with outlined black
+            arrows at the two ends, its trough is a pattern of black dots on
+            white, and its thumb is a small white box with a black outline, of
+            one size however long the list is.
+        - When there is nothing to scroll the thumb is gone and the arrows and
+            the dotted trough remain.
+    dark:
+        - Panels and fields are near-black with light text, white outlines and
+            no bevel. The lines of the window and the dots of the trough are
+            light. The stripes of the active title bar are white on the dark
+            bar; the inactive bar has the panel colour with light text.
+        - A pressed button turns white with dark text, and a selected row is
+            white with dark text. The thumb of a scroll bar is dark with a light
+            outline, and disabled labels are a stipple of grey, #9A9A9A.
+    palette:
+        panel: #FFFFFF
+        lightEdge: #FFFFFF
+        darkEdge: #000000
+        outline: #000000
+        field: #FFFFFF
+        active: #000000
+        ink: #000000
+        label: #000000
+        button: #FFFFFF
+        list: #FFFFFF
+        trough: #FFFFFF
+        selection: #000000
+        selectedInk: #FFFFFF
+        faint: #808080
+    darkPalette:
+        panel: #1C1C1C
+        lightEdge: #FFFFFF
+        darkEdge: #000000
+        outline: #FFFFFF
+        field: #0E0E0E
+        active: #FFFFFF
+        ink: #FFFFFF
+        label: #FFFFFF
+        button: #1C1C1C
+        list: #0E0E0E
+        trough: #1C1C1C
+        selection: #FFFFFF
+        selectedInk: #000000
+        faint: #9A9A9A
+    typography:
+        font:
+            Chicago, with Geneva, Helvetica, Nimbus Sans, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

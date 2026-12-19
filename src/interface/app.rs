@@ -341,7 +341,7 @@ fn question_dialog(ui: &mut Ui, title: &str, text: &str, confirm: &str) -> Optio
     let galley = wrapped(
         ui,
         text,
-        look.body(),
+        look.message(),
         look.ink,
         WIDTH - 2.0 * MARGIN - 4.0,
         8,

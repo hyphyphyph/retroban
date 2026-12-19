@@ -17,7 +17,7 @@ use super::theme::{self, CONTROL_HEIGHT, Theme};
 use super::theme_mode::{Appearance, ThemeChoice, ThemeMode};
 use super::widgets::{
     self, button, button_width, face, fill, focus_outline, inside, label, line_width, outline,
-    paint_label, snap, text_field, wrapped,
+    paint_label, snap, text_field, toolbar_button, wrapped,
 };
 
 /// Above and below the controls in the toolbar.
@@ -184,7 +184,7 @@ impl BoardView {
         let mut action = self
             .project_menu(ui, project, logic)
             .map(ViewAction::SwitchProject);
-        let response = button(ui, new_card, "New card", true);
+        let response = toolbar_button(ui, new_card, "New card", true);
         if response.clicked() {
             action = Some(ViewAction::NewCard);
         }
@@ -208,13 +208,14 @@ impl BoardView {
         ) {
             logic.set_priority_filter(priority);
         }
-        if button(ui, undo, "Undo", logic.can_undo()).clicked() {
+        if toolbar_button(ui, undo, "Undo", logic.can_undo()).clicked() {
             logic.undo();
         }
-        if button(ui, redo, "Redo", logic.can_redo()).clicked() {
+        if toolbar_button(ui, redo, "Redo", logic.can_redo()).clicked() {
             logic.redo();
         }
-        if logic.filter().is_active() && button(ui, clear, "Clear filters", true).clicked() {
+        if logic.filter().is_active() && toolbar_button(ui, clear, "Clear filters", true).clicked()
+        {
             logic.clear_filter();
         }
         if let Some(appearance) = option_menu(
@@ -405,14 +406,14 @@ impl BoardView {
         let ink = widgets::header(ui.painter(), header);
         let mut name = header.shrink2(vec2(look.card_padding, 0.0));
         let count = logic.column_count(column).to_string();
-        let count_width = widgets::width_of(ui, &count, look.meta());
+        let count_width = widgets::width_of(ui, &count, look.small());
         let count_rect = name.with_min_x(name.right() - count_width);
         if widgets::centred_headers(look) {
             let width = widgets::width_of(ui, column.name(), look.bold());
             name.min.x = header.center().x - width / 2.0;
         }
         label(ui, name, column.name(), look.bold(), ink);
-        label(ui, count_rect, &count, look.meta(), ink);
+        label(ui, count_rect, &count, look.small(), ink);
 
         let pane_id = pane_id(column);
         let mut action = None;
@@ -530,10 +531,17 @@ impl BoardView {
 
         let width = 360.0;
         let text_width = width - 32.0;
-        let title = wrapped(ui, "No cards match", look.body(), look.ink, text_width, 1);
+        let title = wrapped(
+            ui,
+            "No cards match",
+            look.message(),
+            look.ink,
+            text_width,
+            1,
+        );
         let details: Vec<_> = lines
             .iter()
-            .map(|line| wrapped(ui, line, look.body(), look.ink, text_width, 3))
+            .map(|line| wrapped(ui, line, look.message(), look.ink, text_width, 3))
             .collect();
         let details_height: f32 = details.iter().map(|line| line.size().y).sum();
         let height = 16.0 + title.size().y + 6.0 + details_height + 12.0 + CONTROL_HEIGHT + 16.0;
@@ -734,12 +742,12 @@ fn notice(ui: &mut Ui, area: Rect, top: &mut f32, id: &str, text: &str) -> bool 
     let look = theme::of(ui.ctx());
     let button_size = vec2(button_width(ui, "Dismiss"), CONTROL_HEIGHT);
     let width = area.width() - button_size.x - 3.0 * PADDING;
-    let galley = wrapped(ui, text, look.meta(), look.ink, width, 4);
+    let galley = wrapped(ui, text, look.small(), look.ink, width, 4);
     let height = galley.size().y.max(CONTROL_HEIGHT) + 2.0 * PADDING;
     let rect = Rect::from_min_size(pos2(area.left(), *top), vec2(area.width(), height.ceil()));
     *top = rect.bottom() + look.column_gap;
     if let Some(color) = look.shadow {
-        let offset = vec2(1.0, 1.0) * line_width(ui.painter(), look.edge);
+        let offset = vec2(1.0, 1.0) * line_width(ui.painter(), look.shadow_width());
         fill(
             ui.painter(),
             snap(ui.painter(), rect).translate(offset),
@@ -761,7 +769,7 @@ fn notice(ui: &mut Ui, area: Rect, top: &mut f32, id: &str, text: &str) -> bool 
 fn empty_hint(ui: &mut Ui, body: Rect) {
     let look = theme::of(ui.ctx());
     let text = "Create the first card with New card or Ctrl+N.";
-    let galley = wrapped(ui, text, look.body(), look.ink, 400.0, 2);
+    let galley = wrapped(ui, text, look.message(), look.ink, 400.0, 2);
     let panel = Rect::from_center_size(body.center().round(), galley.size() + vec2(32.0, 24.0));
     face(ui.painter(), panel, look.corner, false);
     paint_label(ui, panel.center() - galley.size() / 2.0, galley);

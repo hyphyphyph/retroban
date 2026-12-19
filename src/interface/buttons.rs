@@ -26,6 +26,8 @@ pub struct State {
     pub disabled: bool,
     /// Whether it is the default button of a dialog.
     pub default: bool,
+    /// Whether it has no edge until the pointer is on it, where the desktop has such.
+    pub flat: bool,
 }
 
 impl State {
@@ -36,6 +38,7 @@ impl State {
             focused: response.has_focus(),
             disabled: !enabled,
             default: false,
+            flat: false,
         }
     }
 }
@@ -269,6 +272,140 @@ pub fn face(painter: &Painter, rect: Rect, part: Part, state: State) -> Face {
             }
             shift = 0.0;
         }
+        Desktop::Be => {
+            if state.default {
+                ring(painter, rect.expand(2.0 * line), 4.0, line, look.outline);
+            }
+            let surface = match part {
+                _ if state.pressed => mix(panel, look.dark_edge, 0.5),
+                Part::Menu => mix(panel, look.glow(), look.pick(0.6, 0.15)),
+                _ => mix(panel, look.glow(), look.pick(0.3, 0.1)),
+            };
+            rounded(painter, rect, 2.0, frame);
+            relief(painter, rect.shrink(line), look, surface, state.pressed);
+            if state.focused {
+                ring(painter, rect.shrink(line), 0.0, line, look.active);
+            }
+        }
+        Desktop::Compact => {
+            let corner = if part == Part::Push { 6.0 } else { 0.0 };
+            if state.default {
+                let around = rect.expand(4.0 * line);
+                ring(painter, around, corner + 4.0, 3.0 * line, look.outline);
+            }
+            rounded(painter, rect, corner, look.outline);
+            if state.pressed {
+                ink = look.selected_ink;
+            } else {
+                rounded(painter, rect.shrink(line), corner - 1.0, panel);
+            }
+            if state.focused {
+                let color = if state.pressed { ink } else { look.active };
+                let inner = rect.shrink(2.0 * line);
+                ring(painter, inner, corner - 2.0, line, color);
+            }
+            shift = 0.0;
+        }
+        Desktop::Windows2000 => {
+            if state.default {
+                outline(painter, rect.expand(line), look.line, look.outline);
+            }
+            if !state.flat || state.hovered || state.pressed {
+                relief(painter, rect, look, panel, state.pressed);
+            }
+            if state.hovered && !state.flat {
+                outline(painter, rect, look.line, look.active);
+            }
+            if state.focused {
+                dotted(painter, rect.shrink(3.0 * line), look.ink);
+            }
+        }
+        Desktop::Charcoal => {
+            let corner = 3.0;
+            if state.default {
+                let dark = mix(look.dark_edge, look.outline, look.pick(0.3, 0.4));
+                let around = rect.expand(3.0 * line);
+                ring(painter, around, corner + 3.0, 2.0 * line, dark);
+            }
+            rounded(painter, rect, corner, frame);
+            let inner = rect.shrink(line);
+            if state.pressed {
+                let dark = mix(panel, look.dark_edge, 0.6);
+                rounded(painter, inner, corner - 1.0, dark);
+            } else {
+                soft(painter, inner, corner - 1.0, look, panel, state.disabled);
+            }
+            if state.focused {
+                ring(painter, inner, corner - 1.0, line, look.active);
+            }
+        }
+        Desktop::Amiga => {
+            if state.default {
+                outline(painter, rect.expand(2.0 * line), look.line, look.light_edge);
+            }
+            let surface = if state.pressed {
+                ink = look.selected_ink;
+                look.active
+            } else {
+                panel
+            };
+            framed(painter, rect, look, frame, surface);
+            if state.focused {
+                let color = if state.pressed { ink } else { look.active };
+                ring(painter, rect.shrink(2.0 * line), 0.0, line, color);
+            }
+            shift = 0.0;
+        }
+        Desktop::Kde | Desktop::Bluecurve | Desktop::Manager => {
+            // The default button of Presentation Manager has the one black outline.
+            let around = match look.desktop {
+                Desktop::Manager if state.default && !state.hovered => look.ink,
+                _ => frame,
+            };
+            fill(painter, rect, around);
+            let surface = if state.pressed && look.desktop == Desktop::Bluecurve {
+                mix(panel, look.dark_edge, 0.35)
+            } else {
+                panel
+            };
+            let inner = rect.shrink(outlined);
+            relief(painter, inner, look, surface, state.pressed);
+            if state.focused {
+                dotted(painter, inner.shrink(2.0 * line), look.ink);
+            }
+            if look.desktop == Desktop::Kde {
+                shift = 0.0;
+            }
+        }
+        Desktop::Luna => {
+            let corner = 3.0;
+            let around = look.pick(look.outline, hex(0x003C74));
+            let around = if state.disabled { look.faint } else { around };
+            rounded(painter, rect, corner, around);
+            let inner = rect.shrink(line);
+            let light = mix(panel, look.glow(), look.pick(0.9, 0.3));
+            let low = mix(panel, look.dark_edge, look.pick(0.25, 0.3));
+            graded(painter, inner, corner - 1.0, |at| match at {
+                _ if state.pressed => mix(low, panel, at),
+                // A light band along the top.
+                _ if at < 0.25 => light,
+                _ => mix(panel, low, (at - 0.25) / 0.75),
+            });
+            let glow = if state.hovered {
+                Some(look.pick(hex(0xF0A040), hex(0xB07830)))
+            } else if state.default {
+                Some(look.pick(hex(0x3A7BE0), hex(0x4A7AC8)))
+            } else {
+                None
+            };
+            if let Some(color) = glow.filter(|_| !state.disabled && !state.pressed) {
+                ring(painter, inner, corner - 1.0, 2.0 * line, color);
+            }
+            if state.focused {
+                dotted(painter, rect.shrink(4.0 * line), look.ink);
+            }
+            shift = 0.0;
+        }
     }
     Face {
         shift: Vec2::splat(shift),
@@ -313,6 +450,58 @@ pub fn bevel(painter: &Painter, rect: Rect, look: &Theme, surface: Color32, pres
     for (step, (lit, dark)) in steps.into_iter().enumerate() {
         let (lit, dark) = if pressed { (dark, lit) } else { (lit, dark) };
         edges_of(painter, rect.shrink(step as f32 * line), line, lit, dark);
+    }
+}
+
+/// The bevel of a raised part in the newer themes, inside its outline where it has one.
+pub fn relief(painter: &Painter, rect: Rect, look: &Theme, surface: Color32, pressed: bool) {
+    let line = line_width(painter, 1.0);
+    fill(painter, rect, surface);
+    let steps: &[(Color32, Color32)] = match look.desktop {
+        Desktop::Windows2000 => &[
+            (look.light_edge, look.outline),
+            (mix(surface, look.light_edge, 0.4), look.dark_edge),
+        ],
+        // Its shade is hardly darker than its face.
+        Desktop::Bluecurve => &[(look.light_edge, mix(surface, look.dark_edge, 0.5))],
+        _ => &[(look.light_edge, look.dark_edge)],
+    };
+    for (step, &(lit, dark)) in steps.iter().enumerate() {
+        let (lit, dark) = if pressed { (dark, lit) } else { (lit, dark) };
+        edges_of(painter, rect.shrink(step as f32 * line), line, lit, dark);
+    }
+}
+
+/// A flat part of the Amiga: a white line inside a dark outline.
+pub fn framed(painter: &Painter, rect: Rect, look: &Theme, around: Color32, surface: Color32) {
+    let line = line_width(painter, look.line);
+    fill(painter, rect, around);
+    fill(painter, rect.shrink(line), look.light_edge);
+    fill(painter, rect.shrink(2.0 * line), surface);
+}
+
+/// The line around the fields, the lists and the cards of Windows XP.
+pub fn luna_outline(look: &Theme) -> Color32 {
+    look.pick(hex(0x7F9DB9), look.outline)
+}
+
+/// A blue box of Windows XP with a rim. Returns the colour of the sign on it.
+pub fn luna_box(painter: &Painter, rect: Rect, state: State) -> Color32 {
+    let look = theme::of(painter.ctx());
+    let line = line_width(painter, look.line);
+    let body = look.pick(hex(0xC4D6F0), hex(0x2C4470));
+    let body = match (state.pressed, state.hovered) {
+        (true, _) => mix(body, look.active, 0.4),
+        (_, true) => mix(body, look.glow(), look.pick(0.4, 0.3)),
+        _ => body,
+    };
+    let rim = mix(body, look.active, look.pick(0.35, 0.5));
+    rounded(painter, rect, 2.0, rim);
+    rounded(painter, rect.shrink(line), 1.0, body);
+    if state.disabled {
+        look.faint
+    } else {
+        look.outline
     }
 }
 
@@ -432,8 +621,9 @@ pub fn menu_face(painter: &Painter, rect: Rect, state: State) -> Face {
             wedge(painter, centred(painter, room, 11.0), false, face.ink);
             face
         }
-        Desktop::Platinum => {
+        Desktop::Platinum | Desktop::Charcoal => {
             let face = face(painter, rect, Part::Menu, state);
+            let room = room.translate(face.shift);
             let groove = room.shrink2(vec2(0.0, line)).translate(vec2(-line, 0.0));
             let dark = groove.with_max_x(groove.left() + line);
             fill(
@@ -474,6 +664,68 @@ pub fn menu_face(painter: &Painter, rect: Rect, state: State) -> Face {
             };
             edges_of(painter, bar, line, look.light_edge, shade);
             face
+        }
+        Desktop::Be | Desktop::Compact => {
+            let face = face(painter, rect, Part::Menu, state);
+            let size = if look.desktop == Desktop::Be {
+                7.0
+            } else {
+                11.0
+            };
+            let sign = centred(painter, room, size).translate(face.shift);
+            wedge(painter, sign, false, face.ink);
+            face
+        }
+        Desktop::Amiga | Desktop::Kde | Desktop::Bluecurve => {
+            let face = face(painter, rect, Part::Menu, state);
+            let divider = room.shrink2(vec2(0.0, 2.0 * line));
+            let divider = divider.with_max_x(divider.left() + line);
+            let color = match look.desktop {
+                Desktop::Amiga => look.light_edge,
+                _ => look.dark_edge,
+            };
+            fill(painter, divider, color);
+            if look.desktop == Desktop::Kde {
+                // It is a groove.
+                fill(painter, divider.translate(vec2(line, 0.0)), look.light_edge);
+            }
+            let sign = centred(painter, room, 7.0).translate(face.shift);
+            wedge(painter, sign, false, face.ink);
+            face
+        }
+        Desktop::Windows2000 | Desktop::Luna | Desktop::Manager => {
+            // A field with a button joined to its right.
+            let inner = super::widgets::field(painter, rect);
+            let button = inner.with_min_x(inner.right() - inner.height());
+            let button = snap(painter, button);
+            let (ink, shift) = if look.desktop == Desktop::Luna {
+                let button = button.shrink(line);
+                (luna_box(painter, button, plain), Vec2::ZERO)
+            } else {
+                let button = match look.desktop {
+                    // It shares the outline of the field.
+                    Desktop::Manager => {
+                        Rect::from_min_max(pos2(button.left(), rect.top()), rect.right_bottom())
+                    }
+                    _ => button,
+                };
+                let unlit = State {
+                    hovered: false,
+                    ..plain
+                };
+                let face = self::face(painter, button, Part::Bar, unlit);
+                (face.ink, face.shift)
+            };
+            let sign = centred(painter, button, 7.0).translate(shift);
+            wedge(painter, sign, false, ink);
+            if state.hovered {
+                outline(painter, rect, look.line, look.active);
+            }
+            if state.focused {
+                let value = inner.with_max_x(button.left());
+                dotted(painter, value.shrink(2.0 * line), look.ink);
+            }
+            still
         }
     }
 }
@@ -585,7 +837,7 @@ pub fn radio_mark(painter: &Painter, center: Pos2, on: bool, state: State) {
                 disc(0.0, 3.0, look.active);
             }
         }
-        Desktop::Windows3 | Desktop::Macintosh => {
+        Desktop::Windows3 | Desktop::Macintosh | Desktop::Compact => {
             disc(0.0, RADIO_RADIUS, look.outline);
             let mut radius = RADIO_RADIUS - line;
             if state.focused || state.hovered {
@@ -600,6 +852,38 @@ pub fn radio_mark(painter: &Painter, center: Pos2, on: bool, state: State) {
             disc(0.0, radius, look.field);
             if on {
                 disc(0.0, 3.0, look.ink);
+            }
+        }
+        Desktop::Amiga => {
+            let around = if state.hovered || state.focused {
+                look.active
+            } else {
+                look.light_edge
+            };
+            disc(0.0, RADIO_RADIUS, around);
+            disc(0.0, RADIO_RADIUS - line, look.button);
+            if on {
+                disc(0.0, 3.0, look.active);
+            }
+        }
+        Desktop::Be
+        | Desktop::Windows2000
+        | Desktop::Charcoal
+        | Desktop::Kde
+        | Desktop::Bluecurve
+        | Desktop::Luna
+        | Desktop::Manager => {
+            // Flat, with a broader line while it has the focus.
+            let width = if state.focused { 2.0 * line } else { line };
+            disc(0.0, RADIO_RADIUS, frame);
+            let (body, dot) = match look.desktop {
+                Desktop::Charcoal => (look.button, look.ink),
+                Desktop::Bluecurve | Desktop::Luna => (look.field, look.active),
+                _ => (look.field, look.ink),
+            };
+            disc(0.0, RADIO_RADIUS - width, body);
+            if on {
+                disc(0.0, 3.0, dot);
             }
         }
     }
@@ -667,7 +951,7 @@ fn plex_stops(look: &Theme, tinted: bool) -> [Color32; 4] {
     ]
 }
 
-const fn hex(color: u32) -> Color32 {
+pub const fn hex(color: u32) -> Color32 {
     let [_, r, g, b] = color.to_be_bytes();
     Color32::from_rgb(r, g, b)
 }
@@ -744,7 +1028,7 @@ pub fn graded_across(painter: &Painter, rect: Rect, color: impl Fn(f32) -> Color
 }
 
 /// The dotted box that marks the focus inside a button.
-fn dotted(painter: &Painter, rect: Rect, color: Color32) {
+pub fn dotted(painter: &Painter, rect: Rect, color: Color32) {
     let dot = line_width(painter, 1.0);
     let rect = snap(painter, rect);
     let (columns, rows) = (

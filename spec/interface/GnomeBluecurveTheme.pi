@@ -1,0 +1,103 @@
+from ./Theme import Theme
+
+export anchor GnomeBluecurveTheme extends Theme:
+    description:
+        GNOME 2 with the Bluecurve theme: light grey windows, a blue title bar
+        and frame, nearly flat buttons, white fields and humanist sans-serif
+        type.
+    name: GNOME Bluecurve
+    look:
+        - Panels are light grey with square corners and thin grey outlines.
+            Raised parts have a soft white light along their top and left and a
+            soft darker shade along their bottom and right, without a hard
+            bevel.
+        - Text fields and lists are white inside a thin grey outline.
+        - The frame of a dialog has the active blue, #4265AD.
+    titleBar:
+        - The bar has the active blue, #4265AD, with slightly rounded top
+            corners and a lighter line along its top. Its title stands at the
+            left in light text after the menu box, a small light arrow. At its
+            right are three small rounded buttons, a little lighter than the
+            bar, with light
+            signs: minimise with a low bar, maximise with a box, or overlapping
+            boxes while the window is maximised, and close with a cross.
+        - When the window is not active the bar is a grey, #9FA4AE, with its
+            title in light text.
+    buttons:
+        - Push buttons have a nearly flat light grey face inside a thin grey
+            outline, with a white line along their top and left. A pressed
+            button darkens a little and moves its label by one pixel. The
+            default button has a thicker grey outline.
+        - Keyboard focus is a dotted box around the label.
+        - An option menu is such a button, divided by a thin line before a small
+            dark triangle pointing down at its right.
+        - Radio buttons are flat circles with a thin grey outline and a dot in
+            the active blue.
+    fields:
+        - Text fields and lists are white inside the thin grey outline. A field
+            with the focus has a line in the active blue inside its outline. A
+            selected row is the active blue with white text.
+        - A column header is a light grey bar with a thin outline and its name
+            in bold.
+    scrollBars:
+        - The bar stands inside the outline of its list, with thin lines between
+            its parts. Its arrows are small grey buttons with a dark triangle at
+            the two ends, and its thumb is a grey bar with three short diagonal
+            grip lines at its middle.
+        - When there is nothing to scroll the thumb is gone and the arrows are
+            faint.
+    dark:
+        - Panels are charcoal, raised parts keep a light line along their top
+            and left and a soft darker one along their bottom and right inside a
+            grey outline, and text fields and lists are dark inside the outline.
+            A selected row is a muted blue, #33508C, with light text.
+        - The title bar is a deeper blue, #2E4A80, and the frame of a dialog has
+            that blue; when the window is not active the bar is a dark grey with
+            its title in light grey. The bar's buttons are a lighter grey-blue
+            with light signs.
+    palette:
+        panel: #E7E7E7
+        lightEdge: #FFFFFF
+        darkEdge: #9C9A9C
+        outline: #5A5D5A
+        field: #FFFFFF
+        active: #4265AD
+        ink: #000000
+        label: #000000
+        button: #E7E7E7
+        list: #FFFFFF
+        trough: #CECFCE
+        selection: #4265AD
+        selectedInk: #FFFFFF
+        faint: #7E807E
+    darkPalette:
+        panel: #2F3032
+        lightEdge: #5A5C5E
+        darkEdge: #141516
+        outline: #8A8C8B
+        field: #1C1D1F
+        active: #5C84D8
+        ink: #E6E6E6
+        label: #E6E6E6
+        button: #3A3C3E
+        list: #1C1D1F
+        trough: #222325
+        selection: #33508C
+        selectedInk: #FFFFFF
+        faint: #8A8C8A
+    typography:
+        font:
+            Bitstream Vera Sans, with DejaVu Sans, Helvetica, Nimbus Sans, Arial
+            and the system sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

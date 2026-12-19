@@ -1,0 +1,108 @@
+from ./Theme import Theme
+
+export anchor WindowsXpTheme extends Theme:
+    description:
+        Windows XP with the Luna theme: warm cream panels, a rounded blue title
+        bar and frame, a red close button, round pale buttons and Tahoma type.
+    name: Windows XP
+    look:
+        - Panels are warm cream, #ECE9D8, with square corners; raised parts
+            carry a white line along their top and left and the darkEdge colour,
+            #ACA899, along their bottom and right.
+        - Cards, notices, text fields and lists are flat white boxes inside a
+            blue-grey outline, #7F9DB9, without a recessed bevel.
+        - The frame of a dialog has a deep blue, #1A50B8.
+    titleBar:
+        - The bar grades from a deep blue, #1A50B8, at its bottom to a brighter
+            blue, #3980F4, at its top, with slightly rounded top corners and a
+            light line along its top. Its title stands at the left in bold light
+            text after the small application icon, which is the menu box.
+        - At its right are three rounded square buttons, a little lighter than
+            the bar, with white signs: minimise with a low bar, maximise with a
+            box, or overlapping boxes while the window is maximised, and close
+            with a cross. The close button is red, #D8472E.
+        - When the window is not active the bar grades from a pale blue,
+            #7A9AD8, to a lighter one, #B6C8EE, with its title in ink.
+    buttons:
+        - Push buttons are nearly white with round corners of three pixels, a
+            soft light band along their top and a dark blue outline, #003C74.
+            The button under the pointer gains an inner glow in orange, #F0A040,
+            and the default button one in blue, #3A7BE0.
+        - Keyboard focus is a dotted box around the label.
+        - An option menu is a white field inside the blue-grey outline with a
+            pale blue button, #C4D6F0, joined at its right holding a dark blue
+            triangle.
+        - Radio buttons are white circles with a dark blue outline and a dot in
+            the active colour.
+    fields:
+        - Text fields and lists are white inside the blue-grey outline. A field
+            with the focus has a line in the active colour inside its outline. A
+            selected row is the active colour, #316AC5, with white text.
+        - A column header is a cream bar with the white top and left line of a
+            raised part and its name in bold at the left.
+    scrollBars:
+        - The bar stands inside the outline of its list, in a pale blue trough,
+            #DCE4F5. Its arrows are pale blue boxes, #C4D6F0, with a dark blue
+            triangle at the two ends, and its thumb is a pale blue bar, #C4D6F0,
+            the length of what is shown. The thumb is gone when there is nothing
+            to scroll.
+    dark:
+        - Panels are a warm charcoal, raised parts carry a light line along
+            their top and left and a dark one along their bottom and right, and
+            fields and lists are dark inside a blue-grey outline. A selected row
+            is a deeper blue, #2E63B8, with light text.
+        - The title bar grades from a deep blue, #173F8F, to a brighter one,
+            #2E6AC8, with its rounded top corners and the light line, and the
+            frame of a dialog has that deep blue; the close button is a deeper
+            red, #A83424. When the window is not active the bar grades between
+            two dark greys with its title in light grey.
+        - Push buttons are a dark cream-grey with the dark blue outline, the
+            glow under the pointer is a muted orange, #B07830, and that of the
+            default button a blue, #4A7AC8. The trough of a scroll bar is a deep
+            blue-grey, #232833, and its arrows and thumb are dark blue boxes.
+    palette:
+        panel: #ECE9D8
+        lightEdge: #FFFFFF
+        darkEdge: #ACA899
+        outline: #003C74
+        field: #FFFFFF
+        active: #316AC5
+        ink: #000000
+        label: #000000
+        button: #F4F2E8
+        list: #FFFFFF
+        trough: #DCE4F5
+        selection: #316AC5
+        selectedInk: #FFFFFF
+        faint: #7F7F7F
+    darkPalette:
+        panel: #2F2D28
+        lightEdge: #5E5B52
+        darkEdge: #161510
+        outline: #8FA8CC
+        field: #1E1D1A
+        active: #4C82D8
+        ink: #EAE7DC
+        label: #EAE7DC
+        button: #3B3832
+        list: #1E1D1A
+        trough: #232833
+        selection: #2E63B8
+        selectedInk: #FFFFFF
+        faint: #8E8B82
+    typography:
+        font:
+            Tahoma, with Trebuchet MS, Helvetica, Nimbus Sans, Arial and the
+            system sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 16

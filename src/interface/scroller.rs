@@ -8,7 +8,8 @@ use eframe::egui::{
 };
 
 use super::buttons::{
-    self, Grain, Part, State, bevel, graded_across, lights, mix, rounded, shaded, small_arrow, soft,
+    self, Grain, Part, State, bevel, graded_across, lights, mix, relief, rounded, shaded,
+    small_arrow, soft, wedge,
 };
 use super::signs::{self, Weave, ridges, stipple};
 use super::theme::{self, Desktop};
@@ -90,6 +91,9 @@ pub fn pane<R>(
             Desktop::Warp => look.dark_edge,
             Desktop::Indigo => mix(look.button, look.light_edge, 0.5),
             Desktop::Plex => look.field,
+            Desktop::Amiga => look.light_edge,
+            // Their bars have no line beside them.
+            Desktop::Windows2000 | Desktop::Luna => color,
             _ => look.outline,
         };
         fill(ui.painter(), between, between_color);
@@ -163,6 +167,12 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
             | Desktop::Platinum
             | Desktop::Motif
             | Desktop::Next
+            | Desktop::Be
+            | Desktop::Compact
+            | Desktop::Charcoal
+            | Desktop::Kde
+            | Desktop::Bluecurve
+            | Desktop::Manager
     );
     let apart = if divided { line } else { 0.0 };
     let cell = bar.width();
@@ -171,15 +181,31 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
         let up = down.translate(vec2(0.0, -cell - apart));
         (up, bar.with_max_y(up.top() - apart))
     } else {
-        let room =
-            Rect::from_x_y_ranges(bar.x_range(), bar.top() + cell + apart..=down.top() - apart);
+        // BeOS has a second arrow at each end, which scrolls by a page.
+        let cells = if look.desktop == Desktop::Be {
+            2.0
+        } else {
+            1.0
+        };
+        let ends = cells * (cell + apart);
+        let room = Rect::from_x_y_ranges(bar.x_range(), bar.top() + ends..=bar.bottom() - ends);
         (bar.with_max_y(bar.top() + cell), room)
     };
+    let mut arrows = vec![(up, -STEP, "up"), (down, STEP, "down")];
+    if look.desktop == Desktop::Be {
+        let step = vec2(0.0, cell + apart);
+        arrows.push((up.translate(step), -scroll.shown, "page up"));
+        arrows.push((down.translate(-step), scroll.shown, "page down"));
+    }
     let outlined = divided && !matches!(look.desktop, Desktop::Motif | Desktop::Next);
     let divide = |painter: &Painter, rect: Rect| {
         if outlined {
             let around = rect.expand2(vec2(0.0, line));
             fill(painter, around.intersect(bar), look.outline);
+            if look.desktop == Desktop::Be && look.dark {
+                // In the dark the parts have a light outline of their own.
+                fill(painter, rect, look.light_edge);
+            }
         }
     };
 
@@ -188,7 +214,7 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
     if enabled {
         let height = match look.desktop {
             // Their thumbs are boxes of one size.
-            Desktop::Windows3 | Desktop::Macintosh => cell,
+            Desktop::Windows3 | Desktop::Macintosh | Desktop::Compact => cell,
             _ => (room.height() * scroll.shown / (scroll.shown + scroll.max)).max(MIN_THUMB),
         };
         let height = height.min(room.height()).round_to_pixels(scale);
@@ -221,7 +247,8 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
         divide(ui.painter(), room);
         thumb_face(ui.painter(), room, false);
     }
-    for (rect, direction, part) in [(up, -1.0, "up"), (down, 1.0, "down")] {
+    for (rect, step, part) in arrows {
+        let page = step.abs() > STEP;
         let sense = if enabled {
             Sense::CLICK
         } else {
@@ -233,15 +260,15 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
         });
         divide(ui.painter(), rect);
         let state = State::of(&response, enabled);
-        arrow_face(ui.painter(), rect, direction < 0.0, state);
+        arrow_face(ui.painter(), rect, step < 0.0, page, state);
         if response.clicked() {
-            target = Some(scroll.offset + direction * STEP);
+            target = Some(scroll.offset + step);
         } else if enabled && response.is_pointer_button_down_on() {
             ui.ctx().request_repaint();
             let held = ui.input(|i| i.pointer.press_start_time().map(|start| i.time - start));
             if held.is_some_and(|held| held > REPEAT_DELAY) {
-                let step = REPEAT_SPEED * ui.input(|i| i.stable_dt.min(0.1));
-                target = Some(scroll.offset + direction * step);
+                let moved = REPEAT_SPEED * ui.input(|i| i.stable_dt.min(0.1));
+                target = Some(scroll.offset + step.signum() * moved);
             }
         }
     }
@@ -256,6 +283,7 @@ fn trough(painter: &Painter, rect: Rect, enabled: bool) {
             let colors = [look.panel, look.dark_edge];
             stipple(painter, rect, Weave::Half, colors);
         }
+        Desktop::Charcoal if !enabled => fill(painter, rect, mix(look.trough, look.panel, 0.5)),
         Desktop::Macintosh if enabled => {
             let dots = look.pick(
                 mix(look.panel, look.outline, 0.53),
@@ -279,6 +307,17 @@ fn trough(painter: &Painter, rect: Rect, enabled: bool) {
             fill(painter, rect, look.trough);
             let (lit, dark) = (look.panel, look.dark_edge);
             edges_of(painter, rect, line, dark, lit);
+        }
+        Desktop::Compact => {
+            stipple(painter, rect, Weave::Quarter, [look.trough, look.outline]);
+        }
+        Desktop::Windows2000 => {
+            let pale = look.pick(Color32::WHITE, mix(look.trough, look.light_edge, 0.3));
+            stipple(painter, rect, Weave::Half, [pale, look.trough]);
+        }
+        Desktop::Manager => {
+            let dots = mix(look.trough, look.outline, look.pick(0.6, 0.45));
+            stipple(painter, rect, Weave::Half, [look.trough, dots]);
         }
         _ => fill(painter, rect, look.trough),
     }
@@ -344,6 +383,46 @@ fn thumb_face(painter: &Painter, rect: Rect, hovered: bool) {
             let below = look.pick(MAC_VIOLET, look.dark_edge);
             ridges(painter, rect, 5, 6.0, [look.light_edge, below]);
         }
+        Desktop::Be if look.dark => fill(painter, rect.shrink(line), look.button),
+        Desktop::Be | Desktop::Windows2000 | Desktop::Kde | Desktop::Manager => {
+            relief(painter, rect, look, look.button, false);
+        }
+        Desktop::Compact => fill(painter, rect, look.button),
+        Desktop::Charcoal => {
+            let accent = look.pick(look.active, Color32::from_rgb(0x77, 0x77, 0xAA));
+            soft(painter, rect, 0.0, look, accent, false);
+            let colors = [
+                mix(accent, Color32::WHITE, 0.6),
+                mix(accent, Color32::BLACK, 0.35),
+            ];
+            ridges(painter, rect, 3, 6.0, colors);
+        }
+        Desktop::Amiga => {
+            fill(painter, rect, look.button);
+            outline(painter, rect, look.line, look.light_edge);
+            let wide = rect.width() - 4.0 * line;
+            ridges(painter, rect, 3, wide, [look.light_edge, look.button]);
+        }
+        Desktop::Bluecurve => {
+            relief(painter, rect, look, look.button, false);
+            // Three short diagonal lines, which fall by a pixel in each column.
+            let grip = centred(painter, rect, 9.0);
+            let diagonal = |x: f32, y: f32| {
+                let along = x + y - 4.5;
+                (0.0..9.0).contains(&along) && along.rem_euclid(3.0) < 1.0
+            };
+            if rect.height() > 13.0 {
+                signs::sign(
+                    painter,
+                    grip,
+                    diagonal,
+                    [look.pick(look.dark_edge, look.faint); 3],
+                );
+            }
+        }
+        Desktop::Luna => {
+            buttons::luna_box(painter, rect, State::default());
+        }
     }
     if look.desktop == Desktop::Next {
         // A round dimple. Its far side catches the light.
@@ -371,7 +450,8 @@ fn raised_box(painter: &Painter, rect: Rect, pressed: bool) {
 }
 
 /// A button with an arrow at an end of the scroll bar.
-fn arrow_face(painter: &Painter, rect: Rect, up: bool, state: State) {
+/// Two arrows on it tell that it scrolls by a page.
+fn arrow_face(painter: &Painter, rect: Rect, up: bool, page: bool, state: State) {
     let look = theme::of(painter.ctx());
     let line = line_width(painter, look.line);
     let ink = if state.disabled { look.faint } else { look.ink };
@@ -443,7 +523,7 @@ fn arrow_face(painter: &Painter, rect: Rect, up: bool, state: State) {
             let pale = mix(look.panel, look.glow(), look.pick(0.6, 0.4));
             let color = if state.pressed { look.trough } else { pale };
             soft(painter, rect, 0.0, look, color, true);
-            buttons::wedge(painter, square(8.0), up, ink);
+            wedge(painter, square(8.0), up, ink);
         }
         Desktop::Macintosh => {
             let ground = if state.disabled {
@@ -459,6 +539,71 @@ fn arrow_face(painter: &Painter, rect: Rect, up: bool, state: State) {
             };
             let sign = centred(painter, rect, 11.0);
             signs::arrow(painter, sign, up, 5.0, [edge, body, edge]);
+        }
+        Desktop::Be => {
+            if look.dark {
+                let body = if state.pressed {
+                    look.trough
+                } else {
+                    look.button
+                };
+                fill(painter, rect.shrink(line), body);
+            } else {
+                relief(painter, rect, look, look.button, state.pressed);
+            }
+            if page {
+                let apart = vec2(0.0, 2.0 * line);
+                wedge(painter, square(7.0).translate(-apart), up, ink);
+                wedge(painter, square(7.0).translate(apart), up, ink);
+            } else {
+                wedge(painter, square(7.0), up, ink);
+            }
+        }
+        Desktop::Compact => {
+            let (body, edge) = if state.pressed {
+                (look.outline, look.outline)
+            } else {
+                (look.button, look.outline)
+            };
+            fill(painter, rect, look.button);
+            let sign = centred(painter, rect, 11.0);
+            signs::arrow(painter, sign, up, 5.0, [edge, body, edge]);
+        }
+        Desktop::Windows2000 | Desktop::Kde | Desktop::Bluecurve => {
+            relief(painter, rect, look, look.button, state.pressed);
+            wedge(painter, square(7.0), up, ink);
+        }
+        Desktop::Manager => {
+            relief(painter, rect, look, look.button, state.pressed);
+            // Grey, and still darker than that of a bar with nothing to scroll.
+            let grey = if state.disabled {
+                look.faint
+            } else {
+                mix(look.faint, look.ink, 0.5)
+            };
+            wedge(painter, square(7.0), up, grey);
+        }
+        Desktop::Charcoal => {
+            let pale = mix(look.panel, look.glow(), look.pick(0.5, 0.15));
+            let color = if state.pressed { look.trough } else { pale };
+            soft(painter, rect, 0.0, look, color, state.disabled);
+            wedge(painter, square(8.0), up, ink);
+        }
+        Desktop::Amiga => {
+            let (body, frame) = if state.pressed {
+                (look.active, look.light_edge)
+            } else {
+                (look.button, look.light_edge)
+            };
+            fill(painter, rect, body);
+            outline(painter, rect, look.line, frame);
+            let edge = if state.disabled { look.faint } else { look.ink };
+            let sign = centred(painter, rect, 9.0);
+            signs::arrow(painter, sign, up, 3.0, [edge, body, edge]);
+        }
+        Desktop::Luna => {
+            let ink = buttons::luna_box(painter, rect, state);
+            wedge(painter, square(7.0), up, ink);
         }
     }
     if state.hovered {

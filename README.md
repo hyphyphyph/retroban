@@ -1,7 +1,7 @@
 # Retroban
 
-A desktop Kanban board for one person, dressed as the desktops of the nineties (and one
-from 2003). Written in Rust with [egui](https://github.com/emilk/egui).
+A desktop Kanban board for one person, dressed as the desktops of the eighties, the
+nineties and the early 2000s. Written in Rust with [egui](https://github.com/emilk/egui).
 
 ![The board in the QNX Photon theme](docs/screenshots/qnx-photon-light.png)
 
@@ -12,7 +12,7 @@ from 2003). Written in Rust with [egui](https://github.com/emilk/egui).
 - Search, and a filter by priority
 - Undo and redo
 - Projects kept as plain JSON files wherever you like, saved automatically
-- Nine themes, each in light and dark
+- Eighteen themes, each in light and dark
 
 ![The card editor](docs/screenshots/editor.png)
 
@@ -24,6 +24,11 @@ from 2003). Written in Rust with [egui](https://github.com/emilk/egui).
 | **NeXTSTEP** (dark) ![NeXTSTEP, dark](docs/screenshots/nextstep-dark.png) | **OS/2 Warp** ![OS/2 Warp, light](docs/screenshots/os-2-warp-light.png) |
 | **Windows 3.1** ![Windows 3.1, light](docs/screenshots/windows-3.1-light.png) | **Windows Longhorn** (dark) ![Windows Longhorn, dark](docs/screenshots/windows-longhorn-dark.png) |
 | **Rhapsody** (dark) ![Rhapsody, dark](docs/screenshots/rhapsody-dark.png) | **System 7** ![System 7, light](docs/screenshots/system-7-light.png) |
+| **BeOS** ![BeOS, light](docs/screenshots/beos-light.png) | **System 1** ![System 1, light](docs/screenshots/system-1-light.png) |
+| **Windows 2000** ![Windows 2000, light](docs/screenshots/windows-2000-light.png) | **Platinum** ![Platinum, light](docs/screenshots/platinum-light.png) |
+| **Workbench 1.3** ![Workbench 1.3, light](docs/screenshots/workbench-1.3-light.png) | **KDE 2** ![KDE 2, light](docs/screenshots/kde-2-light.png) |
+| **GNOME Bluecurve** (dark) ![GNOME Bluecurve, dark](docs/screenshots/gnome-bluecurve-dark.png) | **Windows XP** ![Windows XP, light](docs/screenshots/windows-xp-light.png) |
+| **OS/2 PM** ![OS/2 PM, light](docs/screenshots/os-2-pm-light.png) |  |
 
 The themes use fonts that are installed on your computer. On Linux they look best with
 Nimbus Sans, which is in the URW base 35 fonts (`fonts-urw-base35` on Debian and Ubuntu).

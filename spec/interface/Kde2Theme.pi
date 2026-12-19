@@ -1,0 +1,98 @@
+from ./Theme import Theme
+
+export anchor Kde2Theme extends Theme:
+    description:
+        KDE 2 on Linux: warm beige panels, a bright blue title bar and frame,
+        thin bevels, Helvetica type and square title bar buttons.
+    name: KDE 2
+    look:
+        - Panels are warm beige with square corners. Raised parts have a thin
+            bevel inside a thin dark outline: white along their top and left and
+            the darkEdge colour along their bottom and right.
+        - Text fields and lists are white inside the thin dark outline, set into
+            the panel.
+        - The frame of a dialog has the active blue, #4670E9.
+    titleBar:
+        - The bar has the active blue, #4670E9, with its title at the left in
+            bold light text after the small application icon, which is the menu
+            box. At its right are three square beige buttons with dark signs:
+            minimise with a low bar, maximise with a box, or a smaller box while
+            the window is maximised, and close with a cross.
+        - When the window is not active the bar has the panel colour, with its
+            title in ink and its buttons faint.
+    buttons:
+        - Push buttons have a beige face with a thin bevel inside the dark
+            outline. A pressed button turns the bevel over and its label stays
+            in place. The default button has a dark outline of two pixels.
+        - Keyboard focus is a dotted box around the label.
+        - An option menu is such a button with its value at the left and a small
+            dark triangle pointing down at its right, divided by a groove.
+        - Radio buttons are flat circles with a thin dark outline and a dark
+            dot.
+    fields:
+        - Text fields and lists are white inside the dark outline. A field with
+            the focus has a line in the active colour inside its outline. A
+            selected row is a deep blue, #3D66D8, with white text.
+        - A column header is a beige bar with a thin bevel, with its name in
+            bold at the left.
+    scrollBars:
+        - The bar stands inside the outline of its list, with dark lines between
+            its parts. Its arrows are beige buttons with a small dark triangle
+            at the two ends, and its thumb is a beige bar with a thin bevel, the
+            length of what is shown.
+        - When there is nothing to scroll the thumb is gone and the arrows are
+            faint.
+    dark:
+        - Panels are a warm charcoal, raised parts keep the thin bevel inside a
+            thin outline, and text fields and lists are dark inside the outline.
+            A selected row is a deeper blue with light text.
+        - The title bar is a deeper blue, #3458B8, and the frame of a dialog has
+            that blue; the title bar buttons are darkened beige squares with
+            light signs. When the window is not active the bar has the panel
+            colour with light text.
+    palette:
+        panel: #E2DCCE
+        lightEdge: #FFFFFF
+        darkEdge: #BCB7AB
+        outline: #6E685C
+        field: #FFFFFF
+        active: #4670E9
+        ink: #000000
+        label: #000000
+        button: #E2DCCE
+        list: #FFFFFF
+        trough: #CFC9BB
+        selection: #3D66D8
+        selectedInk: #FFFFFF
+        faint: #8C877A
+    darkPalette:
+        panel: #2E2C28
+        lightEdge: #5A574F
+        darkEdge: #151412
+        outline: #171614
+        field: #1D1C19
+        active: #5A80E8
+        ink: #E6E3DC
+        label: #E6E3DC
+        button: #38352F
+        list: #1D1C19
+        trough: #24221E
+        selection: #3D5CC8
+        selectedInk: #FFFFFF
+        faint: #8A867C
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Helvetica Neue, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

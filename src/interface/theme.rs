@@ -1,6 +1,8 @@
 //! The visual language of the whole application, as each of its themes gives it.
 
-use eframe::egui::{Color32, Context, FontFamily, FontId, Id, Margin, Stroke, Theme as Mode, Vec2};
+use eframe::egui::{
+    Color32, Context, FontFamily, FontId, Id, Margin, Rgba, Stroke, Theme as Mode, Vec2,
+};
 use fontique::QueryFamily;
 
 use super::fonts;
@@ -59,7 +61,7 @@ pub struct Theme {
 
     /// Decides the shapes of the controls and of the title bar.
     pub desktop: Desktop,
-    /// What the list of an option menu and a notice cast, as wide as `edge`.
+    /// What the list of an option menu and a notice cast.
     pub shadow: Option<Color32>,
     /// Whether this is the dark appearance of the theme.
     pub dark: bool,
@@ -86,6 +88,24 @@ pub enum Desktop {
     Platinum,
     /// Flat and round, black while it is pressed.
     Macintosh,
+    /// Softly bevelled in a thin outline with small round corners.
+    Be,
+    /// Black and white, round and flat, black while it is pressed.
+    Compact,
+    /// A bevel of two lines without an outline, and flat in the toolbar.
+    Windows2000,
+    /// Rounded and softly bevelled, with a dark ring when it is the default one.
+    Charcoal,
+    /// Flat inside a white line, orange while it is pressed.
+    Amiga,
+    /// A thin bevel inside a dark outline, with a label that stays in place.
+    Kde,
+    /// Nearly flat, with a white line at the top left.
+    Bluecurve,
+    /// Round and pale, glowing inside its blue outline.
+    Luna,
+    /// A thin bevel inside a grey outline, with a bold label.
+    Manager,
 }
 
 impl Theme {
@@ -111,7 +131,12 @@ impl Theme {
 
     /// The colour of text on the ink colour.
     pub fn on_ink(&self) -> Color32 {
-        self.pick(LIGHT, self.panel)
+        if self.light_ink() { self.panel } else { LIGHT }
+    }
+
+    /// Whether text is lighter than what it stands on, which in one theme it always is.
+    fn light_ink(&self) -> bool {
+        Rgba::from(self.ink).intensity() > 0.5
     }
 
     fn regular(&self, size: f32) -> FontId {
@@ -138,15 +163,31 @@ impl Theme {
     /// For the labels of push buttons and radio buttons.
     pub fn button(&self) -> FontId {
         match self.desktop {
-            Desktop::Platinum => self.bold(),
+            Desktop::Platinum | Desktop::Manager => self.bold(),
             _ => self.body(),
         }
     }
 
-    /// For option menus, their lists and the names of fields.
+    /// For the names of fields.
     pub fn caption(&self) -> FontId {
         match self.desktop {
-            Desktop::Platinum | Desktop::Indigo => self.bold(),
+            Desktop::Platinum | Desktop::Indigo | Desktop::Manager => self.bold(),
+            _ => self.body(),
+        }
+    }
+
+    /// For option menus and their lists.
+    pub fn menu(&self) -> FontId {
+        match self.desktop {
+            Desktop::Manager => self.body(),
+            _ => self.caption(),
+        }
+    }
+
+    /// For messages. Presentation Manager sets all but its fields and lists in bold.
+    pub fn message(&self) -> FontId {
+        match self.desktop {
+            Desktop::Manager => self.bold(),
             _ => self.body(),
         }
     }
@@ -156,13 +197,29 @@ impl Theme {
         self.desktop == Desktop::Indigo
     }
 
-    /// For descriptions, dates, counts and notices.
+    /// For the small text outside of lists: counts, hints and notices.
+    pub fn small(&self) -> FontId {
+        match self.desktop {
+            Desktop::Manager => self.meta_bold(),
+            _ => self.meta(),
+        }
+    }
+
+    /// For descriptions and dates.
     pub fn meta(&self) -> FontId {
         self.regular(self.meta_size)
     }
 
     pub fn meta_bold(&self) -> FontId {
         self.heavy(self.meta_size)
+    }
+
+    /// How far the shadow of a notice reaches.
+    pub fn shadow_width(&self) -> f32 {
+        match self.desktop {
+            Desktop::Charcoal => 1.0,
+            _ => self.edge,
+        }
     }
 
     /// The frame on one side of a dialog.
@@ -205,7 +262,11 @@ pub fn install(ctx: &Context, choice: ThemeChoice) {
 pub fn apply(ctx: &Context, choice: ThemeChoice) {
     let look = choice.theme.theme(choice.appearance);
     // egui draws light text with other weights than dark text.
-    ctx.set_theme(look.pick(Mode::Light, Mode::Dark));
+    ctx.set_theme(if look.light_ink() {
+        Mode::Dark
+    } else {
+        Mode::Light
+    });
     ctx.data_mut(|data| data.insert_temp(active_id(), look));
     ctx.all_styles_mut(|style| {
         style.animation_time = 0.0;

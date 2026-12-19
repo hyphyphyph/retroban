@@ -14,7 +14,8 @@ use super::widgets::{galley, menu_panel, menu_rim, menu_row, menu_text};
 
 pub const WINDOW_TITLE: &str = "Retroban";
 const SIZE: [f32; 2] = [900.0, 600.0];
-const MIN_SIZE: [f32; 2] = [860.0, 480.0];
+/// High enough for the list of all themes.
+const MIN_SIZE: [f32; 2] = [860.0, 500.0];
 /// How near to its edge the window is resized.
 const GRIP: f32 = 4.0;
 /// How near to a corner an edge resizes both ways.
@@ -105,6 +106,7 @@ pub fn chrome(ctx: &Context, covered: bool) -> Rect {
                     (Button::Close, _) => ctx.send_viewport_cmd(ViewportCommand::Close),
                 }
             }
+            title_bar::window_frame(&painter, window, active);
             if let Some(left) = menu
                 && !window_menu(ctx, &bar, left, was_open.is_none(), maximized)
             {

@@ -1,0 +1,107 @@
+from ./Theme import Theme
+
+export anchor Os2PresentationManagerTheme extends Theme:
+    description:
+        OS/2 1.x Presentation Manager: white windows, light grey buttons, dark
+        blue names, a teal title bar and a yellow border on the active window.
+    name: OS/2 PM
+    look:
+        - Panels are white with square corners. Push buttons, column headers and
+            other raised parts are light grey, #CCCCCC, with a thin bevel inside
+            a thin grey outline, #808080: white along their top and left and the
+            grey outline along their bottom and right.
+        - Text fields and lists are white inside a thin grey outline, without
+            any bevel. Plain grey lines divide the window and nothing casts a
+            shadow.
+        - The names of fields and columns are dark blue, #000080; the text the
+            user types or edits is black. All text is bold except the text in
+            fields and lists.
+    titleBar:
+        - The bar has a teal-blue, #006B8B, with its title centred in bold light
+            text. At its left is the system menu box, a small grey square with a
+            white bar; at its right is one joined pair of grey buttons: one with
+            a downward arrow for minimise and one with an upward arrow for
+            maximise, which shows a small square while the window is maximised.
+            There is no close button.
+        - The frame of the active window and of a dialog is yellow, #FFFF00, one
+            pixel wide, without any lit or shadowed lines. When the window is
+            not active its title bar is white with ink text and its frame is
+            grey.
+    buttons:
+        - Push buttons are light grey with a thin bevel and bold text. A pressed
+            button turns the bevel over and moves its label by one pixel. The
+            default button has a thick black outline.
+        - Keyboard focus is a dotted box around the label.
+        - An option menu is a white field inside the grey outline with a grey
+            arrow button joined at its right holding a dark downward triangle.
+        - Radio buttons are flat circles with a grey outline and a black dot.
+    fields:
+        - Text fields and lists are white and flat inside the grey outline. A
+            field with the focus has a line in the active colour inside its
+            outline. A selected row is black with white text.
+        - A column header is a grey raised bar with its name in bold dark blue
+            at its left.
+    scrollBars:
+        - The bar stands inside the outline of its list. Its arrows and its
+            thumb are grey boxes, #CCCCCC, inside a thin outline, and its trough
+            is a pattern of grey dots on white. The thumb is the length of what
+            is shown.
+        - The arrows have a small grey triangle; when there is nothing to scroll
+            the thumb is gone and the arrows are faint.
+    dark:
+        - Panels are near-black, raised parts are charcoal with the thin bevel
+            inside a grey outline, and text fields and lists are dark inside
+            that outline. The names of fields and columns are a light blue,
+            #8FA8FF; the text in fields and lists is light and not bold.
+        - The title bar has a deeper teal, #00566E, with light text; when the
+            window is not active it has the panel colour with light text. The
+            frame of the active window and of the dialog is a darker yellow,
+            #D9C400.
+        - A selected row is light grey with dark text, and the trough of a
+            scroll bar is a pattern of grey dots on a dark ground.
+    palette:
+        panel: #FFFFFF
+        lightEdge: #FFFFFF
+        darkEdge: #808080
+        outline: #808080
+        field: #FFFFFF
+        active: #006B8B
+        ink: #000000
+        label: #000080
+        button: #CCCCCC
+        list: #FFFFFF
+        trough: #FFFFFF
+        selection: #000000
+        selectedInk: #FFFFFF
+        faint: #808080
+    darkPalette:
+        panel: #1E1E1E
+        lightEdge: #6A6A6A
+        darkEdge: #101010
+        outline: #9A9A9A
+        field: #141414
+        active: #4FA8C0
+        ink: #E8E8E8
+        label: #8FA8FF
+        button: #303030
+        list: #141414
+        trough: #1A1A1A
+        selection: #E0E0E0
+        selectedInk: #101010
+        faint: #8C8C8C
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Arial and the system sans-serif as
+            fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 1
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

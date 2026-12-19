@@ -132,7 +132,27 @@ fn rims(look: &Theme) -> Vec<(Color32, Color32)> {
             (look.pick(look.outline, Color32::BLACK), look.panel),
         ],
         Desktop::Platinum => vec![(look.trough, look.light_edge), (look.outline, look.outline)],
-        Desktop::Windows3 | Desktop::Plex | Desktop::Macintosh => {
+        Desktop::Charcoal => vec![(look.trough, look.light_edge), (look.outline, look.outline)],
+        Desktop::Be => vec![
+            (look.outline, look.outline),
+            (mix(look.field, look.dark_edge, 0.5), look.field),
+        ],
+        Desktop::Windows2000 => vec![
+            (look.dark_edge, look.light_edge),
+            (look.outline, look.panel),
+        ],
+        Desktop::Amiga => vec![(look.light_edge, look.light_edge)],
+        Desktop::Luna => {
+            let color = buttons::luna_outline(look);
+            vec![(color, color)]
+        }
+        Desktop::Windows3
+        | Desktop::Plex
+        | Desktop::Macintosh
+        | Desktop::Compact
+        | Desktop::Kde
+        | Desktop::Bluecurve
+        | Desktop::Manager => {
             vec![(look.outline, look.outline)]
         }
     }
@@ -186,7 +206,7 @@ pub fn face(painter: &Painter, rect: Rect, corner: f32, hovered: bool) {
             fill(painter, rect, frame);
             buttons::bevel(painter, rect.shrink(line), look, look.panel, false);
         }
-        Desktop::Platinum => {
+        Desktop::Platinum | Desktop::Charcoal => {
             fill(painter, rect, frame);
             buttons::soft(painter, rect.shrink(line), 0.0, look, look.panel, false);
         }
@@ -214,6 +234,35 @@ pub fn face(painter: &Painter, rect: Rect, corner: f32, hovered: bool) {
             fill(painter, inner, look.panel);
             edges(painter, inner, look.light_edge, look.dark_edge);
         }
+        Desktop::Compact => {
+            fill(painter, rect, frame);
+            fill(painter, rect.shrink(line), look.panel);
+        }
+        Desktop::Windows2000 => {
+            buttons::relief(painter, rect, look, look.panel, false);
+            if hovered {
+                outline(painter, rect, look.line, look.active);
+            }
+        }
+        Desktop::Amiga => buttons::framed(painter, rect, look, frame, look.panel),
+        Desktop::Be | Desktop::Kde | Desktop::Bluecurve | Desktop::Manager => {
+            fill(painter, rect, frame);
+            // Presentation Manager has white windows, and grey parts raised from them.
+            let surface = match look.desktop {
+                Desktop::Manager => look.button,
+                _ => look.panel,
+            };
+            buttons::relief(painter, rect.shrink(line), look, surface, false);
+        }
+        Desktop::Luna => {
+            let around = if hovered {
+                frame
+            } else {
+                buttons::luna_outline(look)
+            };
+            fill(painter, rect, around);
+            fill(painter, rect.shrink(line), look.field);
+        }
     }
 }
 
@@ -226,7 +275,12 @@ pub fn menu_panel(painter: &Painter, rect: Rect) -> Rect {
         fill(painter, rect.translate(offset), color);
     }
     face(painter, rect, 0.0, false);
-    if matches!(look.desktop, Desktop::Windows3 | Desktop::Plex) {
+    if look.desktop == Desktop::Amiga {
+        buttons::framed(painter, rect, look, look.outline, look.field);
+    } else if matches!(
+        look.desktop,
+        Desktop::Windows3 | Desktop::Plex | Desktop::Manager
+    ) {
         // Their menus are as white as their fields.
         fill(painter, inside(painter, rect, look.line), look.field);
     }
@@ -236,9 +290,22 @@ pub fn menu_panel(painter: &Painter, rect: Rect) -> Rect {
 /// From the outside of a menu to its rows.
 pub fn menu_rim(painter: &Painter, look: &Theme) -> f32 {
     let lines = match look.desktop {
-        Desktop::Windows3 | Desktop::Macintosh | Desktop::Motif | Desktop::Warp => 1.0,
-        Desktop::Photon | Desktop::Plex | Desktop::Next => 2.0,
-        Desktop::Indigo | Desktop::Platinum => 3.0,
+        Desktop::Windows3
+        | Desktop::Macintosh
+        | Desktop::Motif
+        | Desktop::Warp
+        | Desktop::Compact
+        | Desktop::Luna
+        | Desktop::Manager => 1.0,
+        Desktop::Photon
+        | Desktop::Plex
+        | Desktop::Next
+        | Desktop::Be
+        | Desktop::Windows2000
+        | Desktop::Amiga
+        | Desktop::Kde
+        | Desktop::Bluecurve => 2.0,
+        Desktop::Indigo | Desktop::Platinum | Desktop::Charcoal => 3.0,
     };
     lines * line_width(painter, look.line)
 }
@@ -308,6 +375,23 @@ pub fn header(painter: &Painter, rect: Rect) -> Color32 {
             edges_of(painter, rect, line, look.light_edge, look.dark_edge);
             look.label
         }
+        Desktop::Luna => {
+            buttons::relief(painter, rect, look, look.panel, false);
+            look.label
+        }
+        Desktop::Charcoal => {
+            fill(painter, rect, look.outline);
+            let color = look.pick(buttons::hex(0xEEEEEE), look.button);
+            fill(painter, rect.shrink(line), color);
+            look.label
+        }
+        Desktop::Compact | Desktop::Amiga => {
+            // A plain bar closed by a line.
+            fill(painter, rect, look.panel);
+            let below = rect.with_min_y(rect.bottom() - line);
+            fill(painter, below, plain_line(look).unwrap_or(look.outline));
+            look.label
+        }
         _ => {
             face(painter, rect, look.corner, false);
             look.label
@@ -323,15 +407,26 @@ pub fn centred_headers(look: &Theme) -> bool {
     )
 }
 
+/// The colour of the single line that divides a flat window, where the theme has those.
+pub fn plain_line(look: &Theme) -> Option<Color32> {
+    match look.desktop {
+        Desktop::Windows3 | Desktop::Macintosh | Desktop::Compact | Desktop::Manager => {
+            Some(look.outline)
+        }
+        Desktop::Amiga => Some(look.light_edge),
+        _ => None,
+    }
+}
+
 /// The line between the toolbar and the board.
 pub fn groove(painter: &Painter, rect: Rect) {
     let look = theme::of(painter.ctx());
     let rect = snap(painter, rect);
-    if matches!(look.desktop, Desktop::Windows3 | Desktop::Macintosh) {
+    if let Some(color) = plain_line(look) {
         // These have flat windows, divided by plain lines.
         fill(painter, rect, look.panel);
         let line = line_width(painter, look.line);
-        return fill(painter, rect.with_max_y(rect.top() + line), look.outline);
+        return fill(painter, rect.with_max_y(rect.top() + line), color);
     }
     let dark = line_width(painter, look.groove / 2.0);
     fill(painter, rect, look.light_edge);
@@ -357,7 +452,12 @@ pub fn dialog_panel(ui: &Ui, rect: Rect, title: &str, covered: bool) -> Rect {
     let look = theme::of(ui.ctx());
     let painter = ui.painter();
     // Unlike the window, a dialog has no border from the desktop.
-    fill(painter, rect, look.panel);
+    let ground = match look.desktop {
+        // Its requesters are dark.
+        Desktop::Amiga => look.field,
+        _ => look.panel,
+    };
+    fill(painter, rect, ground);
     outline(painter, rect, look.line, look.outline);
     let border = inside(painter, rect, look.line);
     let active = !covered && ui.input(|i| i.focused);
@@ -386,27 +486,42 @@ pub fn button_width(ui: &Ui, label: &str) -> f32 {
 
 /// A push button in the style of the theme.
 pub fn button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool) -> Response {
-    push_button(ui, rect, label, enabled, false)
+    push_button(ui, rect, label, enabled, State::default())
 }
 
 /// The push button of a dialog that Enter stands for.
 pub fn default_button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool) -> Response {
-    push_button(ui, rect, label, enabled, true)
+    let state = State {
+        default: true,
+        ..State::default()
+    };
+    push_button(ui, rect, label, enabled, state)
 }
 
-fn push_button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool, default: bool) -> Response {
+/// A push button of the toolbar, which some desktops keep flat.
+pub fn toolbar_button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool) -> Response {
+    let state = State {
+        flat: true,
+        ..State::default()
+    };
+    push_button(ui, rect, label, enabled, state)
+}
+
+/// Shows a push button of the kind that `kind` tells.
+fn push_button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool, kind: State) -> Response {
     let look = theme::of(ui.ctx());
     let response = control(ui, rect, label, enabled);
     response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, label));
     let painter = ui.painter();
     let state = State {
-        default,
+        default: kind.default,
+        flat: kind.flat,
         ..State::of(&response, enabled)
     };
     let face = buttons::face(painter, rect, Part::Push, state);
     let ink = face.ink;
     let mut center = rect.center() + face.shift;
-    if default && look.desktop == Desktop::Next {
+    if kind.default && look.desktop == Desktop::Next {
         center.x -= signs::RETURN.x / 2.0 + 2.0;
         let right = rect.right_center() + face.shift - vec2(7.0, 0.0);
         let min = right - vec2(signs::RETURN.x, signs::RETURN.y / 2.0);
@@ -426,6 +541,13 @@ fn push_button(ui: &mut Ui, rect: Rect, label: &str, enabled: bool, default: boo
             look.button(),
             look.light_edge,
         );
+    }
+    if !enabled && look.desktop == Desktop::Compact {
+        // With black and white alone, grey is every other dot of the label.
+        let row = text(painter, center, anchor, label, look.button(), look.ink);
+        let colors = [Color32::TRANSPARENT, look.button];
+        signs::stipple(painter, row, signs::Weave::Half, colors);
+        return response;
     }
     text(painter, center, anchor, label, look.button(), ink);
     response
@@ -534,8 +656,19 @@ pub fn field_marks(ui: &Ui, rect: Rect, response: &Response) {
             let around = snap(ui.painter(), rect).expand(width / 2.0);
             buttons::ring(ui.painter(), around, 2.0, width, look.active);
         }
-        Desktop::Motif => outline(ui.painter(), rect, look.line, look.active),
-        Desktop::Photon => focus_outline(ui.painter(), rect, 0.0, look.line, look.active),
+        Desktop::Charcoal => {
+            let width = 2.0 * line_width(ui.painter(), look.line);
+            let around = snap(ui.painter(), rect).expand(width / 2.0);
+            let color = look.pick(look.active, buttons::hex(0x9999CC));
+            buttons::ring(ui.painter(), around, 2.0, width, color);
+        }
+        Desktop::Motif | Desktop::Be => outline(ui.painter(), rect, look.line, look.active),
+        Desktop::Photon
+        | Desktop::Amiga
+        | Desktop::Kde
+        | Desktop::Bluecurve
+        | Desktop::Luna
+        | Desktop::Manager => focus_outline(ui.painter(), rect, 0.0, look.line, look.active),
         // The others show no more than the text cursor.
         _ => {}
     }
@@ -582,7 +715,7 @@ pub fn wrapped(
 /// Lays the text of a menu out like a name.
 pub fn menu_text(ui: &Ui, text: &str, color: Color32, width: f32) -> Arc<Galley> {
     let look = theme::of(ui.ctx());
-    let mut format = TextFormat::simple(look.caption(), color);
+    let mut format = TextFormat::simple(look.menu(), color);
     format.italics = look.slanted_menus();
     let mut job = LayoutJob::single_section(text.to_owned(), format);
     job.wrap.max_width = width;

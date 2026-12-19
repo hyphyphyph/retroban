@@ -11,11 +11,18 @@ from ./board/Priority export Priority
 from ./board/Project export Project
 from ./board/RecentProjects export RecentProjects
 from ./board/UndoHistory export UndoHistory
+from ./interface/AmigaWorkbench1Theme export AmigaWorkbench1Theme
+from ./interface/BeOsTheme export BeOsTheme
 from ./interface/BoardView export BoardView
 from ./interface/CardEditor export CardEditor
 from ./interface/CdeTheme export CdeTheme
+from ./interface/GnomeBluecurveTheme export GnomeBluecurveTheme
 from ./interface/IrixTheme export IrixTheme
+from ./interface/Kde2Theme export Kde2Theme
+from ./interface/MacPlatinumTheme export MacPlatinumTheme
+from ./interface/MacSystem1Theme export MacSystem1Theme
 from ./interface/NextStepTheme export NextStepTheme
+from ./interface/Os2PresentationManagerTheme export Os2PresentationManagerTheme
 from ./interface/Os2WarpTheme export Os2WarpTheme
 from ./interface/QnxPhotonTheme export QnxPhotonTheme
 from ./interface/RhapsodyTheme export RhapsodyTheme
@@ -23,5 +30,7 @@ from ./interface/Shortcuts export Shortcuts
 from ./interface/System7Theme export System7Theme
 from ./interface/Theme export Theme
 from ./interface/ThemeMode export ThemeMode
+from ./interface/Windows2000Theme export Windows2000Theme
 from ./interface/Windows3Theme export Windows3Theme
 from ./interface/WindowsLonghornTheme export WindowsLonghornTheme
+from ./interface/WindowsXpTheme export WindowsXpTheme
