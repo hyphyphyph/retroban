@@ -247,6 +247,7 @@ fn failed(path: &Path, error: &std::io::Error) -> String {
 mod tests {
     use super::*;
 
+    #[cfg(unix)]
     fn files_below(directory: &Path) -> usize {
         let entries = fs::read_dir(directory).unwrap();
         entries
@@ -255,6 +256,8 @@ mod tests {
             .sum()
     }
 
+    // Desktop entries are for Linux, and a Windows path is escaped in them.
+    #[cfg(unix)]
     #[test]
     fn everything_is_installed_updated_and_removed() {
         let directory = tempfile::tempdir().unwrap();
