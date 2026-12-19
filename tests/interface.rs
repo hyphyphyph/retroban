@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use eframe::egui::{
-    Color32, Event, Key, Modifiers, PointerButton, Pos2, RawInput, Rect, ResizeDirection, Role,
-    Shape, ViewportCommand, ViewportEvent, vec2,
+    Color32, Event, Key, Modifiers, MouseWheelSource, MouseWheelUnit, PointerButton, Pos2,
+    RawInput, Rect, ResizeDirection, Role, Shape, TouchPhase, ViewportCommand, ViewportEvent, vec2,
 };
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -709,6 +709,68 @@ fn the_second_arrows_of_beos_scroll_by_a_page() {
 }
 
 #[test]
+fn the_end_of_a_long_press_on_an_arrow_scrolls_no_further() {
+    let cards: Vec<_> = (0..90).map(|i| (format!("Card {i:02}"), ToDo)).collect();
+    let cards: Vec<_> = cards.iter().map(|(t, c)| (t.as_str(), *c)).collect();
+    let mut app = App::with(&cards);
+    app.choose(ThemeMode::BeOs);
+    let mut moved = Vec::new();
+    for part in ["down", "page down"] {
+        let arrow = app.rect(&format!("Scroll To Do {part}")).center();
+        let start = app.card("Card 00").top();
+        app.harness.drag_at(arrow);
+        app.harness.run_steps(8);
+        // What the last frame of the press asked for still comes.
+        let held = app.card("Card 00").top();
+        app.harness.drop_at(arrow);
+        app.settle();
+        let end = app.card("Card 00").top();
+        assert!(held < start && held - end < (start - held) / 2.0, "{part}");
+        moved.push(start - end);
+        // A click scrolls again.
+        app.click(&format!("Scroll To Do {part}"));
+        assert!(app.card("Card 00").top() < end - 30.0, "{part}");
+    }
+    assert!(moved[1] > 2.0 * moved[0], "{moved:?}");
+}
+
+#[test]
+fn a_list_without_room_for_its_rows_scrolls() {
+    let mut app = App::with(&[]);
+    app.harness.set_size(vec2(900.0, 300.0));
+    app.settle();
+    let window = app.harness.ctx.content_rect();
+    let (first, last) = ("QNX Photon theme", "OS/2 PM theme");
+
+    // With the wheel.
+    app.click("Theme");
+    assert!(window.contains_rect(app.rect(first)));
+    assert!(!window.contains_rect(app.rect(last)));
+    app.harness.hover_at(app.rect(first).center());
+    app.harness.event(Event::MouseWheel {
+        unit: MouseWheelUnit::Point,
+        delta: vec2(0.0, -1000.0),
+        phase: TouchPhase::Move,
+        source: MouseWheelSource::Wheel,
+        modifiers: Modifiers::NONE,
+    });
+    app.settle();
+    assert!(window.contains_rect(app.rect(last)));
+    app.click(last);
+    assert_eq!(app.theme_file().load().theme, ThemeMode::Os2Pm);
+
+    // It opens at the current row and follows the focus.
+    app.click("Theme");
+    assert!(window.contains_rect(app.rect(last)));
+    for _ in 1..ThemeMode::ALL.len() {
+        app.key(Modifiers::NONE, Key::ArrowUp);
+    }
+    assert!(app.harness.get_by_label(first).is_focused());
+    let list = Rect::everything_below(app.rect("Theme").bottom()).intersect(window);
+    assert!(list.contains_rect(app.rect(first)));
+}
+
+#[test]
 fn the_list_of_themes_fits_the_smallest_window() {
     let least = retroban::interface::native_options()
         .viewport
@@ -717,6 +779,7 @@ fn the_list_of_themes_fits_the_smallest_window() {
         let mut app = App::with(&[]);
         app.choose(theme);
         app.harness.set_size(least.unwrap());
+        app.settle();
         app.click("Theme");
         let window = app.harness.ctx.content_rect();
         for row in ThemeMode::ALL {
@@ -1231,6 +1294,37 @@ fn switching_the_project_scrolls_its_columns_to_the_top_and_keeps_the_look() {
 }
 
 #[test]
+fn short_names_are_shown_whole() {
+    let cut_short = |app: &App, name: &str| {
+        let shapes = app.harness.output().shapes.iter();
+        let mut found = shapes.filter_map(|shape| match &shape.shape {
+            Shape::Text(shape) if shape.galley.text() == name => Some(shape.galley.elided),
+            _ => None,
+        });
+        let first = found
+            .next()
+            .unwrap_or_else(|| panic!("{name} is not shown"));
+        first || found.any(|elided| elided)
+    };
+    let mut app = App::with(&[]);
+    let project = app.board("Retroban", "W");
+    app.open(&project);
+    for theme in ThemeMode::ALL {
+        app.choose(theme);
+        assert!(!cut_short(&app, "Retroban"), "{theme:?}");
+        // The button has the width of one name, the list that of all.
+        app.click("Theme");
+        let window = app.harness.ctx.content_rect();
+        for row in ThemeMode::ALL {
+            assert!(!cut_short(&app, row.name()), "{row:?} in {theme:?}");
+            let rect = app.rect(&format!("{} theme", row.name()));
+            assert!(window.contains_rect(rect), "{row:?} in {theme:?}: {rect:?}");
+        }
+        app.key(Modifiers::NONE, Key::Escape);
+    }
+}
+
+#[test]
 fn a_long_project_name_leaves_room_for_the_toolbar() {
     let mut app = App::with(&[]);
     let long = app.board("A rather long name for a project without any room", "W");
@@ -1239,7 +1333,7 @@ fn a_long_project_name_leaves_room_for_the_toolbar() {
         app.choose(theme);
         // The least in the smallest window, with a name that is cut short.
         let width = app.rect("Search").width();
-        assert!(width > 90.0, "{theme:?}: {width}");
+        assert!(width > 84.0, "{theme:?}: {width}");
         assert!(app.rect("Project").right() + 12.0 < app.rect("New card").left());
         assert!(app.rect("Theme").right() < 900.0);
     }

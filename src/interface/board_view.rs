@@ -153,11 +153,15 @@ impl BoardView {
         const WIDE_GAP: f32 = 16.0;
         /// The part of the room beside the other controls that a long name may take.
         const PROJECT_SHARE: f32 = 0.42;
+        /// The part that a name may take as long as the search box keeps `SEARCH_ROOM`.
+        const MOST_PROJECT_SHARE: f32 = 0.5;
+        const SEARCH_ROOM: f32 = 96.0;
         let width = |ui: &Ui, text: &str| button_width(ui, text);
         let sized = |left: f32, width: f32| {
             Rect::from_min_size(pos2(left, bar.top()), vec2(width, CONTROL_HEIGHT))
         };
-        let theme_width = option_menu::width(ui, ThemeMode::ALL.into_iter().map(ThemeMode::name));
+        // Only as wide as the current name, which leaves more room for the project.
+        let theme_width = option_menu::width(ui, [choice.theme.name()].into_iter());
         let theme = sized(bar.right() - theme_width, theme_width);
         let appearances = Appearance::ALL.into_iter().map(Appearance::name);
         let appearance_width = option_menu::width(ui, appearances);
@@ -176,7 +180,9 @@ impl BoardView {
         let room = filter.left() - GAP - bar.left() - WIDE_GAP - new_card_width - GAP;
         let name = logic.project().name();
         let project_width = option_menu::width(ui, [name.as_str()].into_iter());
-        let project = sized(bar.left(), project_width.min(room * PROJECT_SHARE).floor());
+        let most = (room - SEARCH_ROOM).min(room * MOST_PROJECT_SHARE);
+        let most = most.max(room * PROJECT_SHARE);
+        let project = sized(bar.left(), project_width.min(most).floor());
         let new_card = sized(project.right() + WIDE_GAP, new_card_width);
         let search_left = new_card.right() + GAP;
         let search = sized(search_left, filter.left() - GAP - search_left);

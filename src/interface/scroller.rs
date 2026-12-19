@@ -20,6 +20,8 @@ const MIN_THUMB: f32 = 18.0;
 const STEP: f32 = 36.0;
 const REPEAT_DELAY: f64 = 0.35;
 const REPEAT_SPEED: f32 = 420.0;
+/// The same for an arrow that scrolls by a page, in pages.
+const PAGES_PER_SECOND: f32 = 4.0;
 
 /// The room between a list and a scroll bar that stands beside it.
 const APART: f32 = 4.0;
@@ -261,15 +263,27 @@ fn scroll_bar(ui: &mut Ui, bar: Rect, id: Id, name: &str, scroll: &Scroll) -> Op
         divide(ui.painter(), rect);
         let state = State::of(&response, enabled);
         arrow_face(ui.painter(), rect, step < 0.0, page, state);
+        // The end of a long press is a click too, and is not to scroll once more.
+        let repeated = response.id.with("repeated");
         if response.clicked() {
-            target = Some(scroll.offset + step);
+            if ui.data(|data| data.get_temp::<bool>(repeated)).is_none() {
+                target = Some(scroll.offset + step);
+            }
         } else if enabled && response.is_pointer_button_down_on() {
             ui.ctx().request_repaint();
             let held = ui.input(|i| i.pointer.press_start_time().map(|start| i.time - start));
             if held.is_some_and(|held| held > REPEAT_DELAY) {
-                let moved = REPEAT_SPEED * ui.input(|i| i.stable_dt.min(0.1));
+                let speed = if page {
+                    PAGES_PER_SECOND * step.abs()
+                } else {
+                    REPEAT_SPEED
+                };
+                let moved = speed * ui.input(|i| i.stable_dt.min(0.1));
                 target = Some(scroll.offset + step.signum() * moved);
+                ui.data_mut(|data| data.insert_temp(repeated, true));
             }
+        } else {
+            ui.data_mut(|data| data.remove::<bool>(repeated));
         }
     }
     target

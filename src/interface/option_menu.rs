@@ -4,15 +4,17 @@ use std::sync::Arc;
 
 use eframe::egui::emath::GuiRounding;
 use eframe::egui::{
-    Area, Color32, Event, FocusDirection, Galley, Id, Key, Order, Rect, Response, Role, Sense, Ui,
-    WidgetInfo, pos2, vec2,
+    Area, Color32, Event, FocusDirection, Galley, Id, Key, Order, Rect, Response, Role, ScrollArea,
+    Sense, Ui, WidgetInfo,
+    containers::scroll_area::{DragScroll, ScrollBarVisibility, ScrollSource},
+    pos2, vec2,
 };
 
 use super::buttons::{self, ARROW_ROOM, State};
 use super::theme::{self, CONTROL_HEIGHT, Desktop};
 use super::widgets::{
     control, cut, fill, focus_outline, galley, line_width, menu_panel, menu_rim, menu_row,
-    menu_text, outline, plain_line, snap,
+    menu_text, outline, place, plain_line, snap,
 };
 
 const PADDING: f32 = 10.0;
@@ -156,23 +158,42 @@ const GAP: f32 = 8.0;
 /// The widest a list gets for its details.
 const WIDEST: f32 = 440.0;
 
-fn list_rect(ui: &Ui, button: Rect, choices: &[Choice]) -> Rect {
-    let button = snap(ui.painter(), button);
+/// The height of all rows together.
+fn rows_height(choices: &[Choice]) -> f32 {
     let gap = if first_command(choices).is_some() {
         GAP
     } else {
         0.0
     };
-    let height = choices.len() as f32 * CONTROL_HEIGHT + gap + 2.0 * inset(ui);
-    let detailed = choices.iter().filter(|choice| !choice.detail.is_empty());
-    let widest = detailed
+    choices.len() as f32 * CONTROL_HEIGHT + gap
+}
+
+/// The place of the list, which ends with the window where that is too low for all rows.
+fn list_rect(ui: &Ui, button: Rect, choices: &[Choice]) -> Rect {
+    let button = snap(ui.painter(), button);
+    let rims = 2.0 * inset(ui);
+    let room = ui.ctx().content_rect().bottom() - button.bottom();
+    let height = (rows_height(choices) + rims).min(room.max(CONTROL_HEIGHT + rims));
+    let widest = choices
+        .iter()
         .map(|choice| {
+            let label = label_width(ui, &choice.label) + 2.0 * PADDING;
+            if choice.detail.is_empty() {
+                return label + rims;
+            }
             let detail = wrapped_detail(ui, &choice.detail, f32::INFINITY).size().x;
-            label_width(ui, &choice.label) + detail.ceil() + 3.0 * PADDING
+            label + detail.ceil() + PADDING
         })
         .fold(0.0, f32::max);
     let width = widest.min(WIDEST).max(button.width());
-    Rect::from_min_size(button.left_bottom(), vec2(width, height))
+    let list = Rect::from_min_size(button.left_bottom(), vec2(width, height));
+    let padding = theme::of(ui.ctx()).window_padding;
+    if list.right() <= ui.ctx().content_rect().right() - padding {
+        return list;
+    }
+    // At the right end of the toolbar it grows to the left.
+    let left = button.right() - width;
+    snap(ui.painter(), list.translate(vec2(left - list.left(), 0.0)))
 }
 
 /// The first command below other rows.
@@ -205,11 +226,9 @@ fn list(
     selected: usize,
     row_id: &impl Fn(usize) -> Id,
 ) -> Option<usize> {
-    let look = theme::of(ui.ctx());
     arrow_keys(ui, choices.len(), row_id);
     let inset = inset(ui);
     let rect = list_rect(ui, button, choices);
-    let commands = first_command(choices);
     let mut picked = None;
     let area = Area::new(row_id(usize::MAX))
         .order(Order::Foreground)
@@ -217,55 +236,95 @@ fn list(
     area.show(ui.ctx(), |ui| {
         ui.allocate_exact_size(rect.size(), Sense::hover());
         menu_panel(ui.painter(), rect);
-        let mut top = rect.top() + inset;
-        for (index, choice) in choices.iter().enumerate() {
-            let (left, right) = (rect.left() + inset, rect.right() - inset);
-            if commands == Some(index) {
-                let edge = line_width(ui.painter(), 1.0);
-                let line = Rect::from_min_max(pos2(left, top), pos2(right, top + GAP));
-                let line = snap(ui.painter(), line.shrink2(vec2(0.0, GAP / 2.0 - 1.0)));
-                let dark = line.with_max_y(line.top() + edge);
-                let older = matches!(look.desktop, Desktop::Windows3 | Desktop::Macintosh);
-                if let Some(color) = plain_line(look).filter(|_| !older) {
-                    fill(ui.painter(), dark, color);
-                } else {
-                    fill(ui.painter(), dark, look.dark_edge);
-                    let below = dark.translate(vec2(0.0, edge));
-                    fill(ui.painter(), below, look.light_edge);
-                }
-                top += GAP;
-            }
-            let row = Rect::from_min_max(pos2(left, top), pos2(right, top + CONTROL_HEIGHT));
-            top += CONTROL_HEIGHT;
-            let on = index == selected;
-            let response = ui.interact(row, row_id(index), Sense::click());
-            response.widget_info(|| {
-                if choice.command {
-                    WidgetInfo::labeled(Role::MenuItem, true, choice.name.as_str())
-                } else {
-                    WidgetInfo::selected(Role::MenuItemRadio, true, on, choice.name.as_str())
-                }
+        // The wheel and the focus reach the rows that have no room.
+        let rows = ScrollArea::vertical()
+            .id_salt(row_id(usize::MAX))
+            .auto_shrink(false)
+            .animated(false)
+            .scroll_bar_visibility(ScrollBarVisibility::AlwaysHidden)
+            .scroll_source(ScrollSource {
+                scroll_bar: false,
+                drag: DragScroll::Never,
+                mouse_wheel: true,
             });
-            let ink = menu_row(ui.painter(), row, on);
-            if response.hovered() {
-                outline(ui.painter(), row, look.line, look.active);
-            }
-            if response.has_focus() {
-                // It stays visible on top of a selection.
-                let color = if ink == look.ink { look.active } else { ink };
-                focus_outline(ui.painter(), row, 0.0, look.line, color);
-            }
-            row_text(ui, row, inset, choice, ink);
-            if response.clicked() {
-                picked = Some(index);
-            }
-        }
-        // A list that has just opened cannot take the focus until it has been laid out.
-        if picked.is_none() && ui.memory(|memory| memory.focused().is_none()) {
-            ui.memory_mut(|memory| memory.request_focus(row_id(selected)));
-            ui.ctx().request_repaint();
-        }
+        place(ui, rect.shrink(inset), |ui| {
+            rows.show(ui, |ui| {
+                picked = show_rows(ui, inset, choices, selected, row_id);
+            })
+        });
     });
+    picked
+}
+
+/// Shows the rows of an open list and returns the one that was clicked.
+fn show_rows(
+    ui: &mut Ui,
+    inset: f32,
+    choices: &[Choice],
+    selected: usize,
+    row_id: &impl Fn(usize) -> Id,
+) -> Option<usize> {
+    let look = theme::of(ui.ctx());
+    let commands = first_command(choices);
+    let mut picked = None;
+    let mut current = Rect::NOTHING;
+    let size = vec2(ui.available_width(), rows_height(choices));
+    let (all, _) = ui.allocate_exact_size(size, Sense::hover());
+    let (left, right) = (all.left(), all.right());
+    let mut top = all.top();
+    for (index, choice) in choices.iter().enumerate() {
+        if commands == Some(index) {
+            let edge = line_width(ui.painter(), 1.0);
+            let line = Rect::from_min_max(pos2(left, top), pos2(right, top + GAP));
+            let line = snap(ui.painter(), line.shrink2(vec2(0.0, GAP / 2.0 - 1.0)));
+            let dark = line.with_max_y(line.top() + edge);
+            let older = matches!(look.desktop, Desktop::Windows3 | Desktop::Macintosh);
+            if let Some(color) = plain_line(look).filter(|_| !older) {
+                fill(ui.painter(), dark, color);
+            } else {
+                fill(ui.painter(), dark, look.dark_edge);
+                let below = dark.translate(vec2(0.0, edge));
+                fill(ui.painter(), below, look.light_edge);
+            }
+            top += GAP;
+        }
+        let row = Rect::from_min_max(pos2(left, top), pos2(right, top + CONTROL_HEIGHT));
+        top += CONTROL_HEIGHT;
+        let on = index == selected;
+        if on {
+            current = row;
+        }
+        let response = ui.interact(row, row_id(index), Sense::click());
+        response.widget_info(|| {
+            if choice.command {
+                WidgetInfo::labeled(Role::MenuItem, true, choice.name.as_str())
+            } else {
+                WidgetInfo::selected(Role::MenuItemRadio, true, on, choice.name.as_str())
+            }
+        });
+        let ink = menu_row(ui.painter(), row, on);
+        if response.hovered() {
+            outline(ui.painter(), row, look.line, look.active);
+        }
+        if response.gained_focus() {
+            response.scroll_to_me(None);
+        }
+        if response.has_focus() {
+            // It stays visible on top of a selection.
+            let color = if ink == look.ink { look.active } else { ink };
+            focus_outline(ui.painter(), row, 0.0, look.line, color);
+        }
+        row_text(ui, row, inset, choice, ink);
+        if response.clicked() {
+            picked = Some(index);
+        }
+    }
+    // A list that has just opened cannot take the focus until it has been laid out.
+    if picked.is_none() && ui.memory(|memory| memory.focused().is_none()) {
+        ui.memory_mut(|memory| memory.request_focus(row_id(selected)));
+        ui.scroll_to_rect(current, None);
+        ui.ctx().request_repaint();
+    }
     picked
 }
 
