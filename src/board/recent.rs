@@ -117,10 +117,12 @@ mod tests {
 
         let content = fs::read(&record).unwrap();
         let value: serde_json::Value = serde_json::from_slice(&content).unwrap();
-        let expected = serde_json::json!({
-            "last": "/boards/c.json",
-            "recent": ["/boards/c.json", "/boards/b.json", "/boards/a.json"],
+        // On Windows the absolute path has a drive as well.
+        let [a, b, c] = ["a", "b", "c"].map(|name| {
+            let path = std::path::absolute(format!("/boards/{name}.json")).unwrap();
+            path.to_str().unwrap().to_owned()
         });
+        let expected = serde_json::json!({ "last": c, "recent": [c, b, a] });
         assert_eq!(value, expected);
     }
 

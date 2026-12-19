@@ -69,7 +69,7 @@ mod tests {
         }
         assert_eq!(
             Project::at("/boards/Work.json").folder(),
-            Path::new("/boards")
+            std::path::absolute("/boards").unwrap()
         );
     }
 
@@ -80,7 +80,7 @@ mod tests {
             ("/boards/v1.2", "/boards/v1.2.json"),
             ("/boards/Work.json", "/boards/Work.json"),
         ] {
-            assert_eq!(Project::named(typed).path(), Path::new(path));
+            assert_eq!(Project::named(typed), Project::at(path));
         }
     }
 }

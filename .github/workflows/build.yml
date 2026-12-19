@@ -74,8 +74,15 @@ jobs:
         with:
           key: ${{ matrix.name }}
 
+      # The themes ask for Helvetica or Nimbus Sans, and the tests measure text in them.
+      - name: Install fonts
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-urw-base35
+
       - name: Test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --locked --no-fail-fast
 
       - name: Build
         run: |
@@ -95,13 +102,14 @@ jobs:
           for size in 16 22 24 32 48 64 128 256 512; do
             install -Dm644 "assets/icon/kanban-board-$size.png" "$icons/${size}x$size/apps/kanban-board.png"
           done
+          cp LICENSE "$PACKAGE/"
           tar -czf "dist/$PACKAGE.tar.gz" "$PACKAGE"
 
       - name: Package for Windows
         if: runner.os == 'Windows'
         run: |
           mkdir "$PACKAGE"
-          cp "target/$TARGETS/release/kanban-board.exe" "$PACKAGE/"
+          cp "target/$TARGETS/release/kanban-board.exe" LICENSE "$PACKAGE/"
           7z a "dist/$PACKAGE.zip" "$PACKAGE"
 
       - name: Package for macOS
@@ -117,6 +125,7 @@ jobs:
           for size in 16 32 128 256; do
             cp "assets/icon/kanban-board-$((size * 2)).png" "icon.iconset/icon_${size}x$size@2x.png"
           done
+          cp LICENSE "$app/Contents/Resources/"
           iconutil --convert icns --output "$app/Contents/Resources/kanban-board.icns" icon.iconset
 
           version=$(cargo metadata --no-deps --locked --format-version 1 |
