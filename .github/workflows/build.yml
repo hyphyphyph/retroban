@@ -1,0 +1,174 @@
+# Tests and builds Kanban Board for Linux, Windows and macOS on every push and pull
+# request. Pushing a tag such as v0.1.0 also publishes the builds as a GitHub release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Ubuntu there is, so that the program runs with older versions of glibc.
+          - name: linux-x86_64
+            os: ubuntu-22.04
+            targets: x86_64-unknown-linux-gnu
+          - name: windows-x86_64
+            os: windows-latest
+            targets: x86_64-pc-windows-msvc
+            # The C runtime is built in, so that nothing has to be installed first.
+            rustflags: -C target-feature=+crt-static
+          - name: macos-universal
+            os: macos-latest
+            targets: aarch64-apple-darwin x86_64-apple-darwin
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      TARGETS: ${{ matrix.targets }}
+      PACKAGE: kanban-board-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add $TARGETS
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build
+        run: |
+          for target in $TARGETS; do
+            cargo build --release --locked --package kanban-board --target "$target"
+          done
+          mkdir dist
+
+      # Laid out like a prefix: unpacking bin and share into ~/.local installs it.
+      - name: Package for Linux
+        if: runner.os == 'Linux'
+        run: |
+          install -Dm755 "target/$TARGETS/release/kanban-board" "$PACKAGE/bin/kanban-board"
+          install -Dm644 assets/kanban-board.desktop "$PACKAGE/share/applications/kanban-board.desktop"
+          icons="$PACKAGE/share/icons/hicolor"
+          install -Dm644 assets/icon/kanban-board.svg "$icons/scalable/apps/kanban-board.svg"
+          for size in 16 22 24 32 48 64 128 256 512; do
+            install -Dm644 "assets/icon/kanban-board-$size.png" "$icons/${size}x$size/apps/kanban-board.png"
+          done
+          tar -czf "dist/$PACKAGE.tar.gz" "$PACKAGE"
+
+      - name: Package for Windows
+        if: runner.os == 'Windows'
+        run: |
+          mkdir "$PACKAGE"
+          cp "target/$TARGETS/release/kanban-board.exe" "$PACKAGE/"
+          7z a "dist/$PACKAGE.zip" "$PACKAGE"
+
+      - name: Package for macOS
+        if: runner.os == 'macOS'
+        run: |
+          app="Kanban Board.app"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" icon.iconset
+          lipo -create -output "$app/Contents/MacOS/kanban-board" target/*-apple-darwin/release/kanban-board
+
+          for size in 16 32 128 256 512; do
+            cp "assets/icon/kanban-board-$size.png" "icon.iconset/icon_${size}x$size.png"
+          done
+          for size in 16 32 128 256; do
+            cp "assets/icon/kanban-board-$((size * 2)).png" "icon.iconset/icon_${size}x$size@2x.png"
+          done
+          iconutil --convert icns --output "$app/Contents/Resources/kanban-board.icns" icon.iconset
+
+          version=$(cargo metadata --no-deps --locked --format-version 1 |
+            jq -r '.packages[] | select(.name == "kanban-board").version')
+          cat > "$app/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>Kanban Board</string>
+            <key>CFBundleDisplayName</key><string>Kanban Board</string>
+            <key>CFBundleIdentifier</key><string>io.github.hyphyphyph.retroban</string>
+            <key>CFBundleExecutable</key><string>kanban-board</string>
+            <key>CFBundleIconFile</key><string>kanban-board</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>$version</string>
+            <key>CFBundleVersion</key><string>$version</string>
+            <key>LSMinimumSystemVersion</key><string>$MACOSX_DEPLOYMENT_TARGET</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+          plutil -lint "$app/Contents/Info.plist"
+
+          # Signed without an Apple certificate: enough to run, but not to please Gatekeeper.
+          codesign --force --sign - "$app"
+          codesign --verify --strict "$app"
+          ditto -c -k --keepParent "$app" "dist/$PACKAGE.zip"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.PACKAGE }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [lint, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd dist && sha256sum -- * > SHA256SUMS)
+          gh release create "$TAG" dist/* --verify-tag --title "Kanban Board $TAG" --generate-notes
