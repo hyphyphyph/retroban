@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Kanban Board</title>
+  <rect x="1" y="2" width="30" height="28" fill="#262B5E"/>
+  <rect x="0" y="3" width="32" height="26" fill="#262B5E"/>
+  <rect x="1" y="3" width="30" height="26" fill="#E1E5EF"/>
+  <rect x="1" y="3" width="30" height="4" fill="#4A55BE"/>
+  <rect x="1" y="3" width="30" height="1" fill="#8795EA"/>
+  <rect x="1" y="7" width="30" height="1" fill="#262B5E"/>
+  <rect x="2" y="9" width="8" height="19" fill="#858DA8"/>
+  <rect x="3" y="10" width="6" height="4" fill="#F8C552"/>
+  <rect x="3" y="10" width="6" height="1" fill="#FFE49B"/>
+  <rect x="3" y="15" width="6" height="7" fill="#F8C552"/>
+  <rect x="3" y="15" width="6" height="1" fill="#FFE49B"/>
+  <rect x="3" y="23" width="6" height="4" fill="#F8C552"/>
+  <rect x="3" y="23" width="6" height="1" fill="#FFE49B"/>
+  <rect x="12" y="9" width="8" height="19" fill="#858DA8"/>
+  <rect x="13" y="10" width="6" height="6" fill="#EE7757"/>
+  <rect x="13" y="10" width="6" height="1" fill="#FFB79F"/>
+  <rect x="22" y="9" width="8" height="19" fill="#858DA8"/>
+  <rect x="23" y="10" width="6" height="8" fill="#57BC90"/>
+  <rect x="23" y="10" width="6" height="1" fill="#A9E6C6"/>
+  <rect x="23" y="19" width="6" height="4" fill="#57BC90"/>
+  <rect x="23" y="19" width="6" height="1" fill="#A9E6C6"/>
+</svg>

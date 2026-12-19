@@ -1,0 +1,95 @@
+from ./Theme import Theme
+
+export anchor QnxPhotonTheme extends Theme:
+    description:
+        The Photon 2 desktop of QNX Neutrino: pale grey panels, thin medium-blue
+        title bars, nearly white fields and small sans-serif type.
+    name: QNX Photon
+    look:
+        - Surfaces are pale grey and thin. Every bevel is one pixel, all corners
+            are square and the title bar is a slim bar.
+        - Outlines are a dark, neutral grey.
+    titleBar:
+        - A slim bar that grades from a lighter tint of the active colour to the
+            active colour, with its title centred in light text. When it is not
+            active it has the darkEdge colour.
+        - At its left is a menu box with three lines. At its right the buttons
+            stand in a light tray with a line at its left: minimise is a
+            triangle pointing down on a line, maximise one pointing up to a
+            line, or a window while the window is maximised, and close is a
+            square in a square.
+        - The buttons are small square boxes with the outline, shaded from white
+            to grey.
+    buttons:
+        - Push buttons are square and softly shaded from nearly white at their
+            top to a darker grey at their bottom, inside a thin dark outline,
+            with a white edge at the top left. Pressing one turns the shading
+            over and moves its label by one pixel.
+        - The default button has a double outline. The label of a disabled
+            button is grey and engraved with a white edge below it.
+        - An option menu is such a button, divided by a groove before its short
+            black arrow with a shaft.
+        - Radio buttons are sunken circles with a dark dot.
+    fields:
+        - Text fields and lists are nearly white inside a dark outline, with a
+            thin shade along their top and left. A field with the focus has a
+            line in the active colour inside its outline.
+        - A column header is shaded like a button, with its name in the middle.
+    scrollBars:
+        - The bar stands inside the outline of its list. Its arrows are shaded
+            buttons with a short arrow with a shaft, and its thumb is shaded
+            across, from a darker left to a light right. Dark lines divide the
+            parts.
+    dark:
+        - Outlines are a light neutral grey. The panels are charcoal and text
+            fields and lists are dark inside a light outline. Push buttons and
+            the arrow buttons of the title bar shade from a lighter grey at
+            their top to a darker grey at their bottom, with the lightEdge
+            colour at their top left.
+        - A disabled label is grey and engraved with a lightEdge edge below it.
+    palette:
+        panel: #D8D8D8
+        lightEdge: #FFFFFF
+        darkEdge: #B0B0B0
+        outline: #4B4B4B
+        field: #F4F4F4
+        active: #4F7ED2
+        ink: #000000
+        label: #000000
+        button: #D8D8D8
+        list: #F8F8F8
+        trough: #B5B5B5
+        selection: #8EA29B
+        selectedInk: #FFFFFF
+        faint: #7F7F7F
+    darkPalette:
+        panel: #2B2B2B
+        lightEdge: #6E6E6E
+        darkEdge: #141414
+        outline: #7A7A7A
+        field: #1D1D1D
+        active: #3E6DB3
+        ink: #E4E4E4
+        label: #E4E4E4
+        button: #343434
+        list: #242424
+        trough: #191919
+        selection: #3E655D
+        selectedInk: #FFFFFF
+        faint: #8C8C8C
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Helvetica Neue, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

@@ -1,0 +1,60 @@
+from ../AppFiles import AppFiles
+from ./CdeTheme import CdeTheme
+from ./IrixTheme import IrixTheme
+from ./NextStepTheme import NextStepTheme
+from ./Os2WarpTheme import Os2WarpTheme
+from ./QnxPhotonTheme import QnxPhotonTheme
+from ./RhapsodyTheme import RhapsodyTheme
+from ./System7Theme import System7Theme
+from ./Windows3Theme import Windows3Theme
+from ./WindowsLonghornTheme import WindowsLonghornTheme
+
+export anchor ThemeMode:
+    description:
+        The choice of the visual theme and its appearance: the themes the
+        application offers, whether each is shown in its light or dark
+        appearance, which theme and appearance are active, and how the choice is
+        kept for the next run.
+    choices:
+        - The application offers nine themes: @{QnxPhotonTheme}, @{IrixTheme},
+            @{CdeTheme}, @{NextStepTheme}, @{Os2WarpTheme}, @{Windows3Theme},
+            @{WindowsLonghornTheme}, @{RhapsodyTheme} and @{System7Theme}. Each
+            is shown by the name its theme gives.
+        - Every theme has two appearances, Light and Dark, and each gives the
+            colours of the palette and darkPalette of that theme.
+        - A start with no stored choice uses @{QnxPhotonTheme} in the light
+            appearance.
+    behaviour:
+        - Choosing a theme applies it at once to the whole window, its dialogs
+            and its controls, keeping the active appearance. Choosing Light or
+            Dark applies that appearance at once to the whole window, its
+            dialogs and its controls, keeping the active theme. Neither changes
+            anything on the board, adds an undo step or saves a board file. The
+            scroll position of each column stays as it is, and focus stays where
+            it is, so a control that had focus keeps its focus in the new theme
+            or appearance.
+        - The theme and the appearance belong to the application, not to a
+            project, so switching to another project keeps both.
+    stored:
+        - The stored choice of @{AppFiles} is one JSON object with the fields
+            theme and appearance, whose values are qnxphoton, irix, cde,
+            nextstep, os2warp, windows3, windowslonghorn, rhapsody or system7
+            for theme and light or dark for appearance.
+        - A file that holds only theme is read with the light appearance. A
+            missing file, a file that cannot be read, a theme value other than
+            the nine and an appearance value other than light or dark start the
+            application in the default theme in the light appearance. A damaged
+            theme file is not copied and not reported, because it holds no board
+            data.
+        - When the file cannot be written, the chosen theme and appearance still
+            apply for the rest of the run and no notice is shown.
+    tests:
+        - Loading a missing theme file gives the default theme and the light
+            appearance, and loading a file with each of the nine theme values
+            gives that theme.
+        - A file that holds only a theme gives the light appearance.
+        - Loading a file with light and with dark gives that appearance.
+        - An unknown value or unreadable content gives the default theme and the
+            light appearance.
+        - A pick writes both values, and loading that file gives the picked
+            theme and appearance.

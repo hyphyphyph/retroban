@@ -1,0 +1,33 @@
+{
+  "generated": [
+    ".claude/reference/AppFiles.md",
+    ".claude/reference/Installation.md",
+    ".claude/reference/KanbanApp.md",
+    ".claude/reference/board/Board.md",
+    ".claude/reference/board/BoardFile.md",
+    ".claude/reference/board/BoardLogic.md",
+    ".claude/reference/board/Card.md",
+    ".claude/reference/board/CardFilter.md",
+    ".claude/reference/board/Priority.md",
+    ".claude/reference/board/Project.md",
+    ".claude/reference/board/RecentProjects.md",
+    ".claude/reference/board/UndoHistory.md",
+    ".claude/reference/interface/BoardView.md",
+    ".claude/reference/interface/CardEditor.md",
+    ".claude/reference/interface/CdeTheme.md",
+    ".claude/reference/interface/IrixTheme.md",
+    ".claude/reference/interface/NextStepTheme.md",
+    ".claude/reference/interface/Os2WarpTheme.md",
+    ".claude/reference/interface/QnxPhotonTheme.md",
+    ".claude/reference/interface/RhapsodyTheme.md",
+    ".claude/reference/interface/Shortcuts.md",
+    ".claude/reference/interface/System7Theme.md",
+    ".claude/reference/interface/ThemeMode.md",
+    ".claude/reference/interface/Windows3Theme.md",
+    ".claude/reference/interface/WindowsLonghornTheme.md",
+    ".claude/skills/piton-fluency/SKILL.md"
+  ],
+  "targets": {
+    "claude-code": "2026-09-21"
+  }
+}

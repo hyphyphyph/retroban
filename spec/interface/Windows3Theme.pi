@@ -1,0 +1,98 @@
+from ./Theme import Theme
+
+export anchor Windows3Theme extends Theme:
+    description:
+        Windows 3.1: silver grey buttons, flat white windows, a navy title bar
+        and selection, and black outlines.
+    name: Windows 3.1
+    look:
+        - Panels are silver grey with square corners; every raised part has a
+            two-pixel white edge along its top and left and a dark grey shade
+            along its bottom and right, inside an outline of measurements.line.
+        - Text fields, lists and menus are flat white boxes inside the outline,
+            without a recessed bevel. Plain black lines divide the window.
+        - All controls, fields and menus have bold text. Only the small text is
+            not bold.
+    titleBar:
+        - A navy bar closed by a black line, with its title centred in bold
+            light text. When it is not active it is white with ink text. The
+            frame of a dialog has the colour of its title bar.
+        - At its left is the flat grey control-menu box with a long white bar
+            that has a black outline and a grey shadow. At its right are two
+            raised grey buttons with a triangle pointing down for minimise and
+            one pointing up for maximise, or both while the window is maximised.
+            They fill the height of the bar, with a black line between them.
+            There is no close button.
+    buttons:
+        - Push buttons have a heavy two-pixel bevel inside a black outline
+            without its corner pixels. A pressed button loses its light and
+            keeps a thin shadow along its top and left.
+        - The default button has a double outline with its corners. Keyboard
+            focus is a dotted box around the label.
+        - An option menu is a white field showing the value, with a raised arrow
+            button joined to its right whose arrow with a shaft stands on a
+            line. With keyboard focus the value has the selected look.
+        - Radio buttons are flat circles with an outline and a black dot.
+    fields:
+        - A selected row is navy with white text.
+        - A column header is a raised bar inside the outline.
+    scrollBars:
+        - The bar stands inside the outline of its list, with black lines
+            between its parts. Its arrows are raised buttons with an arrow with
+            a shaft, and its thumb is a raised square of one size, however long
+            the list is. The thumb is gone when there is nothing to scroll.
+    dark:
+        - Panels are charcoal, raised parts have a light and a dark grey bevel
+            inside a light outline, and text fields, lists and menus are dark
+            boxes inside that outline. Plain light lines divide the window and
+            its scroll bars.
+        - The title bar is navy with light text; when it is not active it has
+            the panel colour with ink text, and the frame of a dialog has the
+            colour of its title bar. The control-menu box and the title bar
+            buttons are dark grey with light signs.
+    palette:
+        panel: #C0C0C0
+        lightEdge: #FFFFFF
+        darkEdge: #808080
+        outline: #000000
+        field: #FFFFFF
+        active: #000080
+        ink: #000000
+        label: #000000
+        button: #C0C0C0
+        list: #FFFFFF
+        trough: #C0C0C0
+        selection: #000080
+        selectedInk: #FFFFFF
+        faint: #808080
+    darkPalette:
+        panel: #3C3C3C
+        lightEdge: #A8A8A8
+        darkEdge: #1C1C1C
+        outline: #9A9A9A
+        field: #242424
+        active: #2A3299
+        ink: #E2E2E2
+        label: #E2E2E2
+        button: #3C3C3C
+        list: #242424
+        trough: #323232
+        selection: #2A3299
+        selectedInk: #FFFFFF
+        faint: #8C8C8C
+    typography:
+        font:
+            MS Sans Serif, with Helvetica, Nimbus Sans, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 2
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

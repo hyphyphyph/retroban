@@ -1,0 +1,96 @@
+from ./Theme import Theme
+
+export anchor Os2WarpTheme extends Theme:
+    description:
+        OS/2 Warp and its Workplace Shell: light grey panels, thin bevels, a
+        deep blue-violet title bar, white fields and dark blue names.
+    name: OS/2 Warp
+    look:
+        - Panels are light grey with square corners, white along the top and
+            left of a raised part and the darkEdge colour along its bottom and
+            right. Cards and menus have no outline.
+        - The names of fields and columns are dark blue. All other text is
+            black.
+    titleBar:
+        - The bar has the panel colour, and the title stands in a sunken strip
+            of the active colour between the buttons, at its left in bold white
+            text. The strip has the panel colour when the window is not active.
+        - At its left is the small icon of the application, which is the menu
+            box. At its right are close with a cross in a box, minimise with a
+            small square and maximise with a large one, which holds a small one
+            while the window is maximised. They are flat signs engraved in the
+            bar.
+    buttons:
+        - Push buttons are set into a thin sunken rim. Inside it they have a
+            bevel of two pixels, which turns over while the button is pressed.
+        - The default button has a black outline of two pixels in place of the
+            rim. Keyboard focus is a dotted box inside the button.
+        - An option menu is a white field showing the value, with a raised arrow
+            button set into its right.
+        - Radio buttons are round holes in the panel, lit at their lower right.
+    fields:
+        - Text fields and lists are white and sunken by two lines, of which the
+            inner one is black along the top and left. A selected row is grey
+            with white text.
+        - A column header is a thin raised bar in the panel colour with its name
+            in dark blue.
+    scrollBars:
+        - The bar stands inside the list, in a light trough with a faint
+            pattern. Its arrows are raised buttons with a thin angle, and its
+            thumb is raised and has five short black lines at its middle. The
+            thumb is gone when there is nothing to scroll.
+    dark:
+        - Panels are charcoal and the names of fields and columns are light
+            blue. Raised parts keep the lightEdge colour along their top and
+            left and the darkEdge colour along their bottom and right.
+        - The title strip of the active window keeps its deep blue-violet, and
+            the application icon and engraved signs of the title bar use the
+            light ink colour.
+        - Text fields, lists and the field of an option menu have a dark fill. A
+            selected row is a lighter grey with white text.
+    palette:
+        panel: #CFCFCF
+        lightEdge: #FFFFFF
+        darkEdge: #828282
+        outline: #000000
+        field: #FFFFFF
+        active: #2800AA
+        ink: #000000
+        label: #0000AA
+        button: #CFCFCF
+        list: #FFFFFF
+        trough: #CFCFCF
+        selection: #828282
+        selectedInk: #FFFFFF
+        faint: #828282
+    darkPalette:
+        panel: #2D2D30
+        lightEdge: #6A6A70
+        darkEdge: #151517
+        outline: #9C9CA2
+        field: #1D1D1F
+        active: #3A2BC4
+        ink: #E4E4E8
+        label: #8FA8FF
+        button: #2D2D30
+        list: #1E1E20
+        trough: #26262A
+        selection: #5A5A62
+        selectedInk: #FFFFFF
+        faint: #87878D
+    typography:
+        font:
+            WarpSans, with Helvetica, Nimbus Sans, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 8
+        scrollbarWidth: 16

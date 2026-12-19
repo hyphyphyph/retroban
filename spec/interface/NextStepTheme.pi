@@ -1,0 +1,99 @@
+from ./Theme import Theme
+
+export anchor NextStepTheme extends Theme:
+    description:
+        The NeXTSTEP desktop of the late 1980s and early 1990s: mid-grey panels,
+        a black title bar, heavy white and black bevels, scroll bars at the left
+        and Helvetica type.
+    name: NeXTSTEP
+    look:
+        - Panels are mid-grey with square corners. Every raised part has a white
+            line along its top and left, and a black line with a dark grey one
+            inside it along its bottom and right.
+        - Text fields and lists sit recessed, with a dark grey and a black line
+            along their top and left and a white line along their bottom and
+            right.
+        - Nothing casts a shadow.
+    titleBar:
+        - A black bar with a thin light line along its top and left and a dark
+            one along its bottom and right, with its title centred in bold light
+            text.
+        - It has one raised grey button at each end: a miniature window at the
+            left for minimise and a cross at the right for close. There is no
+            maximise button.
+    buttons:
+        - Push buttons are such raised parts without an outline all round. A
+            pressed button turns white, and one under the pointer turns a little
+            lighter.
+        - The default button carries the bent arrow of the return key, hollow
+            and engraved, at the right of its label.
+        - An option menu is such a button with a small raised bar with a black
+            shadow in place of an arrow. The rows of its list are raised parts
+            of their own, and the chosen row is white.
+        - Radio buttons are round holes in the panel, lit at their lower right.
+    fields:
+        - Text fields are white and lists have the grey of the panel. A selected
+            row is white with black text.
+        - A column header is a sunken dark grey bar with its name in its middle
+            in bold white text.
+    scrollBars:
+        - The bar stands at the left of its list, divided from it by a black
+            line, in a trough with a fine pattern of two greys.
+        - Both arrows stand together at its lower end, as raised buttons with a
+            tall black triangle. The thumb has a small round dimple at its
+            centre. When there is nothing to scroll, only the trough is there.
+    dark:
+        - Panels are charcoal. Raised parts keep a light grey line along their
+            top and left and a black line with a darker grey one inside along
+            their bottom and right. Text fields are a lighter grey than the
+            panel and lists have the panel grey; both sit recessed, with dark
+            lines along their top and left and a light line along their bottom
+            and right.
+        - A pressed push button turns light grey with dark text. The chosen row
+            of an option menu and a selected row are light grey with dark text.
+    palette:
+        panel: #AAAAAA
+        lightEdge: #FFFFFF
+        darkEdge: #555555
+        outline: #000000
+        field: #FFFFFF
+        active: #000000
+        ink: #000000
+        label: #000000
+        button: #AAAAAA
+        list: #AAAAAA
+        trough: #808080
+        selection: #FFFFFF
+        selectedInk: #000000
+        faint: #555555
+    darkPalette:
+        panel: #333333
+        lightEdge: #C0C0C0
+        darkEdge: #101010
+        outline: #000000
+        field: #4A4A4A
+        active: #D0D0D0
+        ink: #E4E4E4
+        label: #E4E4E4
+        button: #333333
+        list: #333333
+        trough: #262626
+        selection: #D8D8D8
+        selectedInk: #121212
+        faint: #868686
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Helvetica Neue, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 13
+        metaSize: 12
+    measurements:
+        edge: 2
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 18

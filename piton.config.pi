@@ -1,0 +1,16 @@
+use @piton/config
+use @piton/belay
+
+from @piton/belay import ClaudeCodeAdapter
+
+export piton-config Config:
+    root: ./spec
+
+    plugins:
+        - {BelayFrameworkConfig}
+
+belay-config BelayFrameworkConfig:
+    codeRoot: ./src
+
+    adapters:
+        - {ClaudeCodeAdapter}

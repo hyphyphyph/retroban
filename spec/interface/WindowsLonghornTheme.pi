@@ -1,0 +1,107 @@
+from ./Theme import Theme
+
+export anchor WindowsLonghornTheme extends Theme:
+    description:
+        Early Windows Longhorn with the Plex theme: pale blue surfaces, blue
+        graded title bars, small rounded corners and Tahoma type.
+    name: Windows Longhorn
+    look:
+        - Panels are pale blue-grey with small rounded corners, and cards and
+            headers have a white line inside a thin grey-blue outline.
+        - Text fields, lists and menus are white inside the same outline.
+    titleBar:
+        - The bar grades from the active colour at its top to a lighter blue at
+            its bottom, closed by a darker line. Its title stands at the left in
+            bold light text. When it is not active it is a pale tint of the
+            active colour.
+        - At its left is the small icon of the application, which is the menu
+            box. At its right are minimise with a low bar, maximise with a
+            window, or two overlapping windows while the window is maximised,
+            and close with a cross.
+        - The buttons are rounded blue squares, a little lighter than the bar,
+            whose darker blue signs are engraved with a light edge. Close looks
+            like the others.
+    buttons:
+        - Push buttons are nearly white with small round corners, a grey-blue
+            outline and a pale rim around it. A soft light band near their top
+            fades into a cool grey. Pressing one turns the shading over.
+        - The default button has a thick inner ring that grades from pale to
+            strong blue, and the button under the pointer a thin one. Keyboard
+            focus is a dotted box.
+        - A disabled button is flat and pale with a faint outline.
+        - An option menu is a white field showing the value, with a small
+            rounded button with a blue triangle inside its right end. With
+            keyboard focus the value has the selected look.
+        - Radio buttons are white circles with a grey-blue outline and a dot in
+            the active colour.
+    fields:
+        - A selected row is light blue with white text.
+        - A column header is a rounded bar in the panel colour.
+    scrollBars:
+        - The bar stands inside the list. Its trough grades across from pale
+            blue to white. Its arrows are hollow triangles without a button
+            around them, and its thumb is a white rounded bar with a blue
+            outline and two short lines at its middle. The thumb is gone when
+            there is nothing to scroll.
+    dark:
+        - Panels are a dark blue-grey with the small rounded corners, and cards
+            and headers have a light line inside the grey-blue outline. Text
+            fields, lists and menus are dark inside the same outline, and a
+            selected row is a deeper blue with white text.
+        - The title bar grades from the active colour to a lighter blue; when it
+            is not active it is a dark tint of the active colour. Its buttons
+            are rounded blue squares a little lighter than the bar, with light
+            signs.
+        - Push buttons are dark blue-grey with a light band near their top
+            fading into a darker shade, and a disabled button is flat and dark
+            with a faint outline. The default button has a thick inner ring that
+            grades from pale to strong blue.
+        - The trough of a scroll bar grades across from a deeper blue-grey to a
+            lighter one, and its thumb is a dark rounded bar with a blue outline
+            and two light lines at its middle.
+    palette:
+        panel: #D8E6F5
+        lightEdge: #FFFFFF
+        darkEdge: #A9BDD6
+        outline: #70869A
+        field: #FFFFFF
+        active: #4F88D6
+        ink: #000000
+        label: #000000
+        button: #E2E8EC
+        list: #FFFFFF
+        trough: #C8D5E8
+        selection: #83B6EA
+        selectedInk: #FFFFFF
+        faint: #6D7680
+    darkPalette:
+        panel: #26303C
+        lightEdge: #4E5E72
+        darkEdge: #131A24
+        outline: #647A90
+        field: #19212B
+        active: #3D6DB5
+        ink: #E6ECF4
+        label: #E6ECF4
+        button: #333F4D
+        list: #19212B
+        trough: #1D2733
+        selection: #2E5E9E
+        selectedInk: #FFFFFF
+        faint: #8695A6
+    typography:
+        font:
+            Tahoma, with Helvetica, Nimbus Sans, Arial and the system sans-serif
+            as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 3
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 16

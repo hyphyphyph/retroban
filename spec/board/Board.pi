@@ -1,0 +1,18 @@
+from ./Card import Card
+
+export anchor Board:
+    description:
+        One board with three fixed columns and the ordered cards in each.
+    columns:
+        - To Do
+        - Doing
+        - Done
+    rules:
+        - The three columns exist always and stay in the order To Do, Doing,
+            Done. The user cannot add, remove, rename or reorder columns.
+        - Each column holds an ordered list of @{Card}, the first card at the
+            top.
+        - Every card belongs to exactly one column, and card identities are
+            unique in the board.
+        - A new card is placed at the top of To Do.
+        - The board may hold no cards at all.

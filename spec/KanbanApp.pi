@@ -1,0 +1,85 @@
+from ./AppFiles import AppFiles
+from ./Installation import Installation
+from ./board/Board import Board
+from ./board/BoardFile import BoardFile
+from ./board/BoardLogic import BoardLogic
+from ./board/Card import Card
+from ./board/CardFilter import CardFilter
+from ./board/Priority import Priority
+from ./board/Project import Project
+from ./board/RecentProjects import RecentProjects
+from ./board/UndoHistory import UndoHistory
+from ./interface/BoardView import BoardView
+from ./interface/CardEditor import CardEditor
+from ./interface/CdeTheme import CdeTheme
+from ./interface/IrixTheme import IrixTheme
+from ./interface/NextStepTheme import NextStepTheme
+from ./interface/Os2WarpTheme import Os2WarpTheme
+from ./interface/QnxPhotonTheme import QnxPhotonTheme
+from ./interface/RhapsodyTheme import RhapsodyTheme
+from ./interface/Shortcuts import Shortcuts
+from ./interface/System7Theme import System7Theme
+from ./interface/ThemeMode import ThemeMode
+from ./interface/Windows3Theme import Windows3Theme
+from ./interface/WindowsLonghornTheme import WindowsLonghornTheme
+
+export anchor KanbanApp:
+    description:
+        A desktop Kanban board for one person. Cards are created, edited,
+        deleted and dragged between three fixed columns; cards can be searched
+        and filtered by priority; changes can be undone and redone; and the work
+        is kept in projects, each a JSON file on the computer. The last project
+        opens at the next start, and recent projects are a pick away in the
+        toolbar.
+    objective:
+        Clean and deliberate, in the active theme and appearance chosen through
+        @{ThemeMode}. The board looks designed rather than like a default egui
+        demo, stays fully usable in a 900x600 window, and keeps its board logic
+        separate from the interface and covered by tests.
+    scope:
+        A local Kanban board for one user on one computer, holding several
+        projects, each a JSON file the user chooses, with cards, drag-and-drop
+        moving, search and priority filtering, undo and redo, recent projects
+        and automatic saving. Accounts, sharing, sync, custom columns and themes
+        of the user's own are outside it.
+    technology:
+        language: Rust
+        gui: eframe with egui, in one native window
+        storage: JSON files on the local computer, one file per project
+    window:
+        - The application opens one native window titled Kanban Board at
+            900x600, with the title bar of the active theme and appearance of
+            @{ThemeMode}. The window can be resized, and every control remains
+            reachable and usable at 900x600.
+        - The window is minimised, maximised, restored and closed with the
+            buttons of the title bar, as far as the active theme has them, and
+            always with the window menu. Closing it there follows the same rules
+            as closing the window in any other way.
+        - Closing the window quits the application.
+        - When the most recent save failed, closing the window asks once whether
+            to quit and lose the unsaved change.
+        - Closing the window while the card editor is open discards the
+            unfinished edit and quits.
+    quality:
+        - The project builds with no warnings and all tests pass.
+        - The board logic of @{BoardLogic} is separate from the interface code
+            of @{BoardView}, and it is tested on its own without opening a
+            window.
+        - The recent projects, their record and opening a project are covered by
+            tests without opening a window.
+    areas:
+        board:
+            The board model, cards, priorities, filtering, history and file, in
+            @{Board}, @{Card}, @{Priority}, @{CardFilter}, @{UndoHistory},
+            @{BoardFile} and @{BoardLogic}.
+        projects:
+            The projects, their files and the recent list, in @{Project},
+            @{RecentProjects} and @{AppFiles}.
+        interface:
+            The window, card editor, shortcuts and the choice of theme and
+            appearance, in @{BoardView}, @{CardEditor}, @{Shortcuts},
+            @{ThemeMode}, @{QnxPhotonTheme}, @{IrixTheme}, @{CdeTheme},
+            @{NextStepTheme}, @{Os2WarpTheme}, @{Windows3Theme},
+            @{WindowsLonghornTheme}, @{RhapsodyTheme} and @{System7Theme}.
+        installation:
+            The installer, the desktop entry and the icon, in @{Installation}.

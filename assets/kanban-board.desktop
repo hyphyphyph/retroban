@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Kanban Board
+GenericName=Task Board
+Comment=Plan your work on a board with three columns
+Exec=kanban-board
+Icon=kanban-board
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=kanban;board;cards;tasks;todo;project;
+StartupNotify=true
+StartupWMClass=kanban-board

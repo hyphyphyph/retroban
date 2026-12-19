@@ -1,0 +1,106 @@
+from ./Theme import Theme
+
+export anchor RhapsodyTheme extends Theme:
+    description:
+        Rhapsody, between OPENSTEP and Mac OS X: the soft Platinum frames of the
+        Macintosh on the structure of NeXT, in light grey with a lavender
+        accent.
+    name: Rhapsody
+    look:
+        - Panels are light grey. Raised parts have a black outline and a low
+            relief inside it, white along the top and left and two greys along
+            the bottom and right.
+        - Text fields and lists are white inside a black outline, which is set
+            into the panel.
+        - The labels of controls and the names of fields are bold. The text in
+            fields and lists is not.
+        - The list of an option menu casts a one-pixel shadow and every notice
+            one of measurements.edge, in a medium grey, along their bottom and
+            right.
+    titleBar:
+        - A bar in a darker grey than the panel, the colour of the trough, with
+            its title centred in bold ink text between fine horizontal stripes
+            in a lighter and a darker grey. When it is not active it has the
+            panel colour, the stripes are gone and the title and the boxes are
+            faint.
+        - At its left is an empty box for close. At its right are nested squares
+            for maximise and, at the end, a box with two lines for minimise. The
+            boxes are small, shaded and set into the bar.
+    buttons:
+        - Push buttons have small round corners and a flat light grey face in
+            low relief inside a black outline. A pressed button turns dark grey
+            with a light label, and a disabled one has a grey outline and a
+            fainter relief.
+        - The default button has a rounded grey ring around it, edged in black.
+        - An option menu is such a button, divided by a groove before a small
+            black triangle pointing up and one pointing down.
+        - Radio buttons are small raised discs with a black outline, pressed in
+            with a black dot while on.
+    fields:
+        - A field with the focus has a broad lavender ring around it. A selected
+            row is pale lavender with black text.
+        - A column header is a darker grey bar inside a black outline with its
+            name in its middle.
+    scrollBars:
+        - The bar stands inside the outline of its list, with black lines
+            between its parts. Both arrows stand together at its lower end, as
+            pale buttons with a black triangle.
+        - The thumb is lavender, #9999BB, with four engraved lines at its
+            middle. When there is nothing to scroll, only the trough is there.
+    dark:
+        - Panels are charcoal. Raised parts have a light line along their top
+            and left and two darker greys along their bottom and right inside a
+            light outline. Text fields and lists are dark inside the same
+            outline, and a column header is a lighter grey bar inside it.
+        - Push buttons are dark grey with a light label; a disabled button has a
+            faint outline and relief. The title bar has the trough colour with
+            its title in ink, and when it is not active it has the panel colour
+            with the title and boxes faint.
+        - A selected row is a muted lavender with light text, and the thumb of a
+            scroll bar is lavender, #7777AA, with four lines at its middle.
+    palette:
+        panel: #DDDDDD
+        lightEdge: #FFFFFF
+        darkEdge: #888888
+        outline: #000000
+        field: #FFFFFF
+        active: #6666CC
+        ink: #000000
+        label: #000000
+        button: #DDDDDD
+        list: #FFFFFF
+        trough: #AAAAAA
+        selection: #CCCCFF
+        selectedInk: #000000
+        faint: #888888
+    darkPalette:
+        panel: #34343A
+        lightEdge: #7A7A86
+        darkEdge: #1A1A1E
+        outline: #B4B4C0
+        field: #202028
+        active: #8484E0
+        ink: #E4E4EA
+        label: #E4E4EA
+        button: #40404A
+        list: #202028
+        trough: #4A4A54
+        selection: #56568A
+        selectedInk: #F0F0F8
+        faint: #8E8E98
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Helvetica Neue, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 13
+        metaSize: 12
+    measurements:
+        edge: 2
+        line: 1
+        corner: 0
+        groove: 2
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 16

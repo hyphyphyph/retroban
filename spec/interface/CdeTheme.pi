@@ -1,0 +1,95 @@
+from ./Theme import Theme
+
+export anchor CdeTheme extends Theme:
+    description:
+        The Common Desktop Environment of the UNIX workstations: panels in a
+        light grey with a blue-violet cast, Motif bevels, square corners, cream
+        fields and a teal title bar.
+    name: CDE
+    look:
+        - Panels are a light grey with a blue-violet cast. Every raised part has
+            a one-pixel light edge and shadow and no outline, with square
+            corners.
+        - Nothing casts a shadow.
+    titleBar:
+        - The bar and its buttons are one row of parts in the active colour,
+            each set off by its own one-pixel bevel in a lighter and a darker
+            tint of that colour. The title is centred in light text.
+        - At its left is the menu box with a short raised bar, and at its right
+            are minimise with a small raised square and maximise with a large
+            one, which is sunken while the window is maximised. They fill the
+            height of the bar. There is no close button.
+    buttons:
+        - Push buttons are bare Motif bevels without any outline. Pressing one
+            turns the bevel over and darkens its face, and its label stays in
+            place.
+        - Hover and keyboard focus are a thin and a thicker frame of the active
+            colour around the bevel. The default button sits in a thin sunken
+            frame of its own, with a gap between.
+        - An option menu is such a button with its value centred and a small
+            raised bar in place of an arrow. In its list the chosen row stands
+            out with a thin bevel.
+        - Radio buttons are raised rings, which are pressed in and filled with
+            the active colour while on.
+    fields:
+        - Text fields and lists are cream and sunken by one line in darker
+            shades of the same cream, without any outline. A field with the
+            focus has a frame in the active colour.
+        - A column header is a thin raised bar in the panel colour.
+    scrollBars:
+        - The bar stands beside its list, with a gap between, in a sunken trough
+            of its own. Its arrows are raised triangles without a button around
+            them, and its thumb is a plain raised bar that fills the trough when
+            there is nothing to scroll.
+    dark:
+        - Panels are charcoal with a blue-violet cast, and text fields and lists
+            are a dark warm grey in place of cream. Raised parts keep their
+            one-pixel light and dark edges without an outline.
+        - The title bar and its row of parts are a deeper teal, and the sunken
+            lines of fields and lists are darker shades of their own fill.
+    palette:
+        panel: #AEB2C3
+        lightEdge: #DCDEE5
+        darkEdge: #5D6069
+        outline: #5D6069
+        field: #FFF7E9
+        active: #2E7C84
+        ink: #000000
+        label: #000000
+        button: #AEB2C3
+        list: #FFF7E9
+        trough: #9397A5
+        selection: #000000
+        selectedInk: #FFF7E9
+        faint: #6C6F7C
+    darkPalette:
+        panel: #303341
+        lightEdge: #5E6274
+        darkEdge: #171A23
+        outline: #171A23
+        field: #3B3830
+        active: #2A6E76
+        ink: #E6E6EC
+        label: #E6E6EC
+        button: #303341
+        list: #3B3830
+        trough: #232630
+        selection: #0F1014
+        selectedInk: #F1EBDD
+        faint: #85899A
+    typography:
+        font:
+            Helvetica, with Nimbus Sans, Helvetica Neue, Arial and the system
+            sans-serif as fallbacks
+        bodySize: 12
+        metaSize: 11
+    measurements:
+        edge: 1
+        line: 1
+        corner: 0
+        groove: 3
+        windowPadding: 10
+        columnGap: 8
+        cardGap: 6
+        cardPadding: 10
+        scrollbarWidth: 16
