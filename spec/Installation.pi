@@ -8,7 +8,7 @@ export anchor Installation:
             administrator rights. The option --prefix installs below another
             directory, and --no-build installs the release build that is already
             there.
-        - It installs the program as kanban-board, the desktop entry and the
+        - It installs the program as retroban, the desktop entry and the
             icon in all its sizes. Running it again updates them, also while the
             application is open.
         - The command cargo xtask uninstall removes what was installed, and
@@ -17,9 +17,9 @@ export anchor Installation:
         - The commands are in a package of their own, xtask, with no
             dependencies and with tests, and cargo xtask help explains them.
     desktopEntry:
-        - The entry is kanban-board.desktop, named Kanban Board, in the office
+        - The entry is retroban.desktop, named Retroban, in the office
             category. It starts the program by its full path.
-        - The window has the application id kanban-board, so the desktop shows
+        - The window has the application id retroban, so the desktop shows
             it with the name and the icon of the entry.
     icon:
         - A window with an indigo title bar and three sunken columns, with

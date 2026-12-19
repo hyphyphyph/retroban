@@ -25,7 +25,7 @@ const UNDO: KeyboardShortcut = KeyboardShortcut::new(Modifiers::COMMAND, Key::Z)
 const REDO: KeyboardShortcut =
     KeyboardShortcut::new(Modifiers::COMMAND.plus(Modifiers::SHIFT), Key::Z);
 
-pub struct KanbanApp {
+pub struct RetrobanApp {
     logic: BoardLogic,
     theme: ThemeChoice,
     theme_file: ThemeFile,
@@ -46,7 +46,7 @@ enum Question {
     Leave(ProjectSwitch),
 }
 
-impl KanbanApp {
+impl RetrobanApp {
     pub fn new(
         ctx: &Context,
         logic: BoardLogic,
@@ -307,7 +307,7 @@ impl KanbanApp {
     }
 }
 
-impl eframe::App for KanbanApp {
+impl eframe::App for RetrobanApp {
     /// Closing is decided here, because eframe leaves `ui` out while the window is
     /// hidden or minimised, and a close that is not cancelled then goes through.
     fn logic(&mut self, ctx: &Context, _frame: &mut eframe::Frame) {

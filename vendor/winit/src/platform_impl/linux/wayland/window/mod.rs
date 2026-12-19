@@ -96,7 +96,7 @@ impl Window {
 
         let size: Size = attributes.inner_size.unwrap_or(LogicalSize::new(800., 600.).into());
 
-        // We prefer server side decorations. Kanban Board: to not have decorations, no decoration
+        // We prefer server side decorations. Retroban: to not have decorations, no decoration
         // object is created. Asking for client side decorations, as winit does, lets the compositor
         // answer with its own.
         let default_decorations = if attributes.decorations {

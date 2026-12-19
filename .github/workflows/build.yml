@@ -1,4 +1,4 @@
-# Tests and builds Kanban Board for Linux, Windows and macOS on every push and pull
+# Tests and builds Retroban for Linux, Windows and macOS on every push and pull
 # request. Pushing a tag such as v0.1.0 also publishes the builds as a GitHub release.
 name: Build
 
@@ -60,7 +60,7 @@ jobs:
       RUSTFLAGS: ${{ matrix.rustflags }}
       MACOSX_DEPLOYMENT_TARGET: "11.0"
       TARGETS: ${{ matrix.targets }}
-      PACKAGE: kanban-board-${{ matrix.name }}
+      PACKAGE: retroban-${{ matrix.name }}
     steps:
       - uses: actions/checkout@v7
 
@@ -87,7 +87,7 @@ jobs:
       - name: Build
         run: |
           for target in $TARGETS; do
-            cargo build --release --locked --package kanban-board --target "$target"
+            cargo build --release --locked --package retroban --target "$target"
           done
           mkdir dist
 
@@ -95,12 +95,12 @@ jobs:
       - name: Package for Linux
         if: runner.os == 'Linux'
         run: |
-          install -Dm755 "target/$TARGETS/release/kanban-board" "$PACKAGE/bin/kanban-board"
-          install -Dm644 assets/kanban-board.desktop "$PACKAGE/share/applications/kanban-board.desktop"
+          install -Dm755 "target/$TARGETS/release/retroban" "$PACKAGE/bin/retroban"
+          install -Dm644 assets/retroban.desktop "$PACKAGE/share/applications/retroban.desktop"
           icons="$PACKAGE/share/icons/hicolor"
-          install -Dm644 assets/icon/kanban-board.svg "$icons/scalable/apps/kanban-board.svg"
+          install -Dm644 assets/icon/retroban.svg "$icons/scalable/apps/retroban.svg"
           for size in 16 22 24 32 48 64 128 256 512; do
-            install -Dm644 "assets/icon/kanban-board-$size.png" "$icons/${size}x$size/apps/kanban-board.png"
+            install -Dm644 "assets/icon/retroban-$size.png" "$icons/${size}x$size/apps/retroban.png"
           done
           cp LICENSE "$PACKAGE/"
           tar -czf "dist/$PACKAGE.tar.gz" "$PACKAGE"
@@ -109,37 +109,37 @@ jobs:
         if: runner.os == 'Windows'
         run: |
           mkdir "$PACKAGE"
-          cp "target/$TARGETS/release/kanban-board.exe" LICENSE "$PACKAGE/"
+          cp "target/$TARGETS/release/retroban.exe" LICENSE "$PACKAGE/"
           7z a "dist/$PACKAGE.zip" "$PACKAGE"
 
       - name: Package for macOS
         if: runner.os == 'macOS'
         run: |
-          app="Kanban Board.app"
+          app="Retroban.app"
           mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" icon.iconset
-          lipo -create -output "$app/Contents/MacOS/kanban-board" target/*-apple-darwin/release/kanban-board
+          lipo -create -output "$app/Contents/MacOS/retroban" target/*-apple-darwin/release/retroban
 
           for size in 16 32 128 256 512; do
-            cp "assets/icon/kanban-board-$size.png" "icon.iconset/icon_${size}x$size.png"
+            cp "assets/icon/retroban-$size.png" "icon.iconset/icon_${size}x$size.png"
           done
           for size in 16 32 128 256; do
-            cp "assets/icon/kanban-board-$((size * 2)).png" "icon.iconset/icon_${size}x$size@2x.png"
+            cp "assets/icon/retroban-$((size * 2)).png" "icon.iconset/icon_${size}x$size@2x.png"
           done
           cp LICENSE "$app/Contents/Resources/"
-          iconutil --convert icns --output "$app/Contents/Resources/kanban-board.icns" icon.iconset
+          iconutil --convert icns --output "$app/Contents/Resources/retroban.icns" icon.iconset
 
           version=$(cargo metadata --no-deps --locked --format-version 1 |
-            jq -r '.packages[] | select(.name == "kanban-board").version')
+            jq -r '.packages[] | select(.name == "retroban").version')
           cat > "$app/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
-            <key>CFBundleName</key><string>Kanban Board</string>
-            <key>CFBundleDisplayName</key><string>Kanban Board</string>
+            <key>CFBundleName</key><string>Retroban</string>
+            <key>CFBundleDisplayName</key><string>Retroban</string>
             <key>CFBundleIdentifier</key><string>io.github.hyphyphyph.retroban</string>
-            <key>CFBundleExecutable</key><string>kanban-board</string>
-            <key>CFBundleIconFile</key><string>kanban-board</string>
+            <key>CFBundleExecutable</key><string>retroban</string>
+            <key>CFBundleIconFile</key><string>retroban</string>
             <key>CFBundlePackageType</key><string>APPL</string>
             <key>CFBundleShortVersionString</key><string>$version</string>
             <key>CFBundleVersion</key><string>$version</string>
@@ -180,4 +180,4 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           (cd dist && sha256sum -- * > SHA256SUMS)
-          gh release create "$TAG" dist/* --verify-tag --title "Kanban Board $TAG" --generate-notes
+          gh release create "$TAG" dist/* --verify-tag --title "Retroban $TAG" --generate-notes

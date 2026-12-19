@@ -16,7 +16,7 @@ mod title_bar;
 mod widgets;
 mod window;
 
-pub use app::KanbanApp;
+pub use app::RetrobanApp;
 pub use chooser::{ChooserRequest, Chosen, DesktopChooser, FileChooser, Purpose};
 pub use theme_mode::{Appearance, ThemeChoice, ThemeFile, ThemeMode};
 pub use window::{WINDOW_TITLE, native_options};

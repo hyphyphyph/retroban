@@ -2,7 +2,7 @@
   "generated": [
     ".claude/reference/AppFiles.md",
     ".claude/reference/Installation.md",
-    ".claude/reference/KanbanApp.md",
+    ".claude/reference/RetrobanApp.md",
     ".claude/reference/board/Board.md",
     ".claude/reference/board/BoardFile.md",
     ".claude/reference/board/BoardLogic.md",

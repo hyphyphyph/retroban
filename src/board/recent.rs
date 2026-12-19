@@ -73,6 +73,16 @@ impl RecentProjects {
         self.keep();
     }
 
+    /// Follows the projects in the directory `from`, which is now at `to`.
+    pub(super) fn moved(&mut self, from: &Path, to: &Path) {
+        for project in self.list.iter_mut().chain(&mut self.last) {
+            if let Ok(rest) = project.path().strip_prefix(from) {
+                *project = Project::at(to.join(rest));
+            }
+        }
+        self.keep();
+    }
+
     /// Writes the record. The list still holds for this run when that fails.
     fn keep(&self) {
         let _ = self.save();

@@ -11,7 +11,7 @@ const USAGE: &str = "\
 Usage: cargo xtask <task>
 
   install [--prefix DIR] [--no-build]
-      Build Kanban Board and install it, with its icon and its entry in the
+      Build Retroban and install it, with its icon and its entry in the
       applications menu, for the current user below ~/.local.
       --prefix DIR  Install below DIR instead
       --no-build    Install the release build that is already there

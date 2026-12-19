@@ -3,7 +3,7 @@
 use std::fs;
 
 use chrono::NaiveDate;
-use kanban_board::board::{
+use retroban::board::{
     AppFiles, Board, BoardFile, BoardLogic, CardDraft, CardId, Column, DamageReport, Priority,
     PriorityFilter, Refusal, parse_due_date,
 };

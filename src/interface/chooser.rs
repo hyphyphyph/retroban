@@ -39,7 +39,7 @@ impl FileChooser for DesktopChooser {
         let dialog = FileDialog::new()
             .set_parent(frame)
             .set_directory(&request.folder)
-            .add_filter("Kanban projects", &["json"]);
+            .add_filter("Retroban projects", &["json"]);
         // The window keeps working while the chooser is open.
         std::thread::spawn(move || {
             chosen(match request.purpose {

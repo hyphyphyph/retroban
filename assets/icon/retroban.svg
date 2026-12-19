@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Kanban Board</title>
+  <title>Retroban</title>
   <defs>
     <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5FA"/><stop offset="1" stop-color="#BFC6D6"/></linearGradient>
     <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E83E0"/><stop offset="1" stop-color="#3A3F9E"/></linearGradient>

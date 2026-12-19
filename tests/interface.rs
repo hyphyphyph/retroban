@@ -11,9 +11,9 @@ use eframe::egui::{
 };
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use kanban_board::board::{AppFiles, BoardFile, BoardLogic, CardDraft, Column, PriorityFilter};
-use kanban_board::interface::{
-    Appearance, ChooserRequest, Chosen, FileChooser, KanbanApp, Purpose, ThemeChoice, ThemeFile,
+use retroban::board::{AppFiles, BoardFile, BoardLogic, CardDraft, Column, PriorityFilter};
+use retroban::interface::{
+    Appearance, ChooserRequest, Chosen, FileChooser, Purpose, RetrobanApp, ThemeChoice, ThemeFile,
     ThemeMode,
 };
 use tempfile::TempDir;
@@ -33,7 +33,7 @@ impl FileChooser for Chooser {
 struct App {
     directory: TempDir,
     chooser: Chooser,
-    harness: Harness<'static, KanbanApp>,
+    harness: Harness<'static, RetrobanApp>,
 }
 
 impl App {
@@ -67,7 +67,7 @@ impl App {
         let harness = Harness::builder()
             .with_size(vec2(900.0, 600.0))
             .build_eframe(|cc| {
-                KanbanApp::new(&cc.egui_ctx, BoardLogic::start(&files), theme, boxed)
+                RetrobanApp::new(&cc.egui_ctx, BoardLogic::start(&files), theme, boxed)
             });
         let mut app = Self {
             directory,
@@ -610,15 +610,15 @@ fn the_priority_menu_counts_every_arrow_key() {
 fn only_the_title_bar_of_the_active_window_has_light_text() {
     let mut app = App::with(&[("A", ToDo)]);
     let (light, ink) = (Color32::WHITE, Color32::BLACK);
-    assert_eq!(app.ink("Kanban Board"), light);
+    assert_eq!(app.ink("Retroban"), light);
     app.click("A, Medium priority");
-    assert_eq!(app.ink("Kanban Board"), ink);
+    assert_eq!(app.ink("Retroban"), ink);
     assert_eq!(app.ink("Edit card"), light);
     app.key(Modifiers::NONE, Key::Escape);
-    assert_eq!(app.ink("Kanban Board"), light);
+    assert_eq!(app.ink("Retroban"), light);
     app.harness.input_mut().focused = false;
     app.settle();
-    assert_eq!(app.ink("Kanban Board"), ink);
+    assert_eq!(app.ink("Retroban"), ink);
 }
 
 #[test]
@@ -941,10 +941,7 @@ fn text_can_be_read_in_both_appearances() {
             app.appear(appearance);
             let bar = app.title_bar();
             // OS/2 has its title in a strip of its own.
-            for (text, ground) in [
-                ("Kanban Board", bar),
-                ("A", app.ground("A, Medium priority")),
-            ] {
+            for (text, ground) in [("Retroban", bar), ("A", app.ground("A, Medium priority"))] {
                 let ratio = contrast(app.ink(text), ground);
                 assert!(ratio > 3.5, "{text} in {theme:?} {appearance:?}: {ratio}");
             }
@@ -1319,8 +1316,8 @@ fn the_window_is_resized_at_its_edges_but_not_by_its_buttons() {
 
 #[test]
 fn the_window_has_the_icon_of_the_application() {
-    let options = kanban_board::interface::native_options();
+    let options = retroban::interface::native_options();
     let icon = options.viewport.icon.expect("an icon");
     assert_eq!((icon.width, icon.height), (128, 128));
-    assert_eq!(options.viewport.app_id.as_deref(), Some("kanban-board"));
+    assert_eq!(options.viewport.app_id.as_deref(), Some("retroban"));
 }

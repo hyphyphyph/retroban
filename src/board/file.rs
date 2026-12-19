@@ -246,7 +246,7 @@ mod tests {
 
     fn store() -> (tempfile::TempDir, BoardFile) {
         let directory = tempfile::tempdir().unwrap();
-        let file = BoardFile::new(directory.path().join("kanban-board/board.json"));
+        let file = BoardFile::new(directory.path().join("retroban/board.json"));
         (directory, file)
     }
 

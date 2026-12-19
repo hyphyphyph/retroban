@@ -1,4 +1,4 @@
-# Kanban App
+# Retroban App
 
 ## Description
 
@@ -22,7 +22,7 @@ storage: JSON files on the local computer, one file per project
 
 ## Window
 
-- The application opens one native window titled Kanban Board at 900x600, with the title bar of the active theme and appearance of [ThemeMode](./interface/ThemeMode.md#theme-mode). The window can be resized, and every control remains reachable and usable at 900x600.
+- The application opens one native window titled Retroban at 900x600, with the title bar of the active theme and appearance of [ThemeMode](./interface/ThemeMode.md#theme-mode). The window can be resized, and every control remains reachable and usable at 900x600.
 - The window is minimised, maximised, restored and closed with the buttons of the title bar, as far as the active theme has them, and always with the window menu. Closing it there follows the same rules as closing the window in any other way.
 - Closing the window quits the application.
 - When the most recent save failed, closing the window asks once whether to quit and lose the unsaved change.

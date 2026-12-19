@@ -3,7 +3,7 @@ members = ["xtask"]
 exclude = ["vendor/winit"]
 
 [package]
-name = "kanban-board"
+name = "retroban"
 version = "0.1.0"
 edition = "2024"
 description = "A desktop Kanban board for one person and one board"
@@ -31,7 +31,7 @@ opt-level = 2
 [profile.dev]
 opt-level = 1
 
-# winit 0.30.13 with one change, marked "Kanban Board" in
+# winit 0.30.13 with one change, marked "Retroban" in
 # src/platform_impl/linux/wayland/window/mod.rs: an undecorated window stays undecorated
 # on desktops that otherwise insist on their own frame. Remove it once winit does so.
 [patch.crates-io]

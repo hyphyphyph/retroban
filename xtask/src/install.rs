@@ -6,7 +6,7 @@ use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-const NAME: &str = "kanban-board";
+const NAME: &str = "retroban";
 /// The sizes in which the icon is there as a picture, beside the drawing.
 const SIZES: [u32; 9] = [16, 22, 24, 32, 48, 64, 128, 256, 512];
 
@@ -89,7 +89,7 @@ pub fn install(place: &Place, build: bool) -> Done {
     put(place, &built)?;
     refresh(place);
     println!(
-        "Installed Kanban Board in {}. It is in the applications menu now.",
+        "Installed Retroban in {}. It is in the applications menu now.",
         place.prefix.display()
     );
     Ok(())
@@ -99,7 +99,7 @@ pub fn uninstall(place: &Place) -> Done {
     remove(place)?;
     refresh(place);
     println!(
-        "Removed Kanban Board from {}. Boards and settings are still there.",
+        "Removed Retroban from {}. Boards and settings are still there.",
         place.prefix.display()
     );
     Ok(())

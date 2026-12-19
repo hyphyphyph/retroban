@@ -12,7 +12,7 @@ use super::theme::{self, CONTROL_HEIGHT};
 use super::title_bar::{self, Button, Press, TitleBar};
 use super::widgets::{galley, menu_panel, menu_rim, menu_row, menu_text};
 
-pub const WINDOW_TITLE: &str = "Kanban Board";
+pub const WINDOW_TITLE: &str = "Retroban";
 const SIZE: [f32; 2] = [900.0, 600.0];
 const MIN_SIZE: [f32; 2] = [860.0, 480.0];
 /// How near to its edge the window is resized.
@@ -32,7 +32,7 @@ pub fn native_options() -> eframe::NativeOptions {
         viewport: ViewportBuilder::default()
             .with_title(WINDOW_TITLE)
             // Also the name of the desktop entry and the icon that xtask installs.
-            .with_app_id("kanban-board")
+            .with_app_id("retroban")
             .with_icon(icon())
             .with_inner_size(SIZE)
             .with_min_inner_size(MIN_SIZE)
@@ -44,7 +44,7 @@ pub fn native_options() -> eframe::NativeOptions {
 
 /// The icon of the window, for desktops that do not take it from the desktop entry.
 fn icon() -> IconData {
-    eframe::icon_data::from_png_bytes(include_bytes!("../../assets/icon/kanban-board-128.png"))
+    eframe::icon_data::from_png_bytes(include_bytes!("../../assets/icon/retroban-128.png"))
         .expect("the icon is a PNG file")
 }
 

@@ -1,7 +1,7 @@
-// The specification of the Kanban board application.
+// The specification of Retroban, a desktop Kanban board.
 from ./AppFiles export AppFiles
 from ./Installation export Installation
-from ./KanbanApp export KanbanApp
+from ./RetrobanApp export RetrobanApp
 from ./board/Board export Board
 from ./board/BoardFile export BoardFile
 from ./board/BoardLogic export BoardLogic

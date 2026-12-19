@@ -32,11 +32,11 @@ Nimbus Sans, which is in the URW base 35 fonts (`fonts-urw-base35` on Debian and
 
 The [releases](https://github.com/hyphyphyph/retroban/releases) have builds for each system.
 
-- **Linux** (x86_64): unpack `kanban-board-linux-x86_64.tar.gz` and run `bin/kanban-board`.
+- **Linux** (x86_64): unpack `retroban-linux-x86_64.tar.gz` and run `bin/retroban`.
   To install it, copy `bin` and `share` into `~/.local`; `~/.local/bin` must be on your `PATH`.
-- **Windows** (x86_64): unpack `kanban-board-windows-x86_64.zip` and run `kanban-board.exe`.
-- **macOS** 11 or later (Apple Silicon and Intel): unpack `kanban-board-macos-universal.zip`
-  and open `Kanban Board.app`.
+- **Windows** (x86_64): unpack `retroban-windows-x86_64.zip` and run `retroban.exe`.
+- **macOS** 11 or later (Apple Silicon and Intel): unpack `retroban-macos-universal.zip`
+  and open `Retroban.app`.
 
 The builds are not signed with a paid certificate, so Windows and macOS may warn about them
 the first time. On macOS, allow the app under System Settings → Privacy & Security.

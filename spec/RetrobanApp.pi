@@ -23,7 +23,7 @@ from ./interface/ThemeMode import ThemeMode
 from ./interface/Windows3Theme import Windows3Theme
 from ./interface/WindowsLonghornTheme import WindowsLonghornTheme
 
-export anchor KanbanApp:
+export anchor RetrobanApp:
     description:
         A desktop Kanban board for one person. Cards are created, edited,
         deleted and dragged between three fixed columns; cards can be searched
@@ -47,7 +47,7 @@ export anchor KanbanApp:
         gui: eframe with egui, in one native window
         storage: JSON files on the local computer, one file per project
     window:
-        - The application opens one native window titled Kanban Board at
+        - The application opens one native window titled Retroban at
             900x600, with the title bar of the active theme and appearance of
             @{ThemeMode}. The window can be resized, and every control remains
             reachable and usable at 900x600.
